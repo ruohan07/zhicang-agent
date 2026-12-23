@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>知仓 v1.2 · 经营简报复核</title>
+<style>
+:root{--bg:#f3f6fa;--paper:#fff;--txt:#14283e;--soft:#576b82;--edge:#dce5ef;--blue:#2559cd;--dark:#11233b;--gentle:#eff5ff;--green:#087564;--amber:#a25210}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--txt);background:var(--bg);font-variant-numeric:tabular-nums}
+button,input,textarea,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button,input,textarea,select{border:1px solid var(--edge);background:white;border-radius:9px}
+button,select{font-size:.9rem;padding:9px 14px;font-weight:500}button{display:inline-flex;gap:7px;align-items:center;justify-content:center;transition:background .15s}button:disabled{opacity:.6;cursor:default}button:hover{background:#eef3ff;color:var(--blue)}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #70a2ff;outline-offset:2px}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.primary:hover{background:#17409e}
+button.text{background:none;padding:5px 0;color:var(--blue);border:0}small,.small{font-size:.85rem;color:var(--soft)}h1,h2,h3,p{margin:0}h1{font-size:1.63rem;letter-spacing:-.04em;line-height:1.35}h2{font-size:1.13rem;line-height:1.5}h3{font-size:1rem}hr{border:none;border-top:1px solid var(--edge);margin:16px 0}
+aside{position:fixed;inset:0 auto 0 0;width:211px;background:var(--dark);color:white;display:flex;flex-direction:column;gap:25px;padding:28px 15px 20px;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:11px;font-size:1.4rem;font-weight:700;padding-left:10px;letter-spacing:.06em}
+.logo svg{width:35px;height:35px}aside small{color:#b9cce2;display:block;font-size:.8rem;letter-spacing:.03em;font-weight:400}
+nav{display:grid;gap:6px}nav button{width:100%;font-size:.97rem;gap:12px;justify-content:flex-start;padding:12px 15px;color:#c6d7eb;background:transparent;border:0}nav button[aria-current=page]{background:#2554c5;color:white}nav button:hover{background:#243958;color:white}
+svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}.sidefoot{margin-top:auto;padding:15px 10px;border-top:1px solid #314761;line-height:1.85}
+main{margin-left:211px}
+header{height:70px;padding:0 clamp(20px,3vw,54px);background:white;border-bottom:1px solid var(--edge);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .path{font-size:.91rem;color:var(--soft)}.flex,.between,.actions,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.stack{display:grid;gap:16px}.stack>*{min-width:0}
+select{appearance:none;padding-right:31px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%234c627a' stroke-width='1.6' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center;max-width:100%}
+#content{max-width:1440px;margin:auto;padding:25px clamp(20px,3vw,54px) 40px}
+.top{margin-bottom:20px}.top p{color:var(--soft);font-size:.9rem;margin-top:4px}
+.panel{background:var(--paper);border:1px solid var(--edge);border-radius:15px;padding:21px;min-width:0;box-shadow:0 2px 3px #142e5103}
+.ask{background:white;border:1px solid #b9cdef;box-shadow:0 2px 6px #183a8609;display:flex;align-items:center;gap:11px;border-radius:14px;padding:9px 10px 9px 17px;color:var(--blue)}
+.ask:focus-within{border-color:var(--blue);box-shadow:0 0 0 3px #3978ed13}.ask input{padding:5px 0;border:none;outline:none;min-width:0;flex:1;color:var(--txt);width:100%}.ask button{padding:10px 22px}
+.suggest{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 19px}.suggest button{font-size:.86rem;padding:6px 11px;border-radius:19px;color:#425771;background:white}.suggest button:hover{color:var(--blue);border-color:#afc4e8}
+.grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(305px,1fr);gap:17px;align-items:start}
+.pill{color:var(--blue);font-size:.81rem;padding:4px 9px;background:var(--gentle);border-radius:6px;font-weight:550;display:inline-flex;gap:5px;align-items:center}.ok{color:var(--green);background:#e7f7f0}.warn{color:var(--amber);background:#fff3e5}
+.answer{font-size:1.43rem;margin:13px 0 7px;letter-spacing:-.02em;line-height:1.45;overflow-wrap:anywhere}
+.desc{font-size:.94rem;color:#44596e;line-height:1.75}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1.3fr;margin:17px 0;border-radius:12px;background:#f5f8fc;padding:14px 0;gap:0}.kpis div{padding:0 15px;border-right:1px solid var(--edge)}.kpis div:last-child{border:0}.kpis b{display:block;font-size:1.18rem;margin-top:3px;overflow-wrap:anywhere}.kpis small{display:block}.kpis .dif{font-size:1.06rem;padding-top:2px}
+.bars{display:grid;gap:13px;margin-top:17px}.bar{display:grid;grid-template-columns:minmax(43px,auto) minmax(30px,1fr) 76px;gap:13px;align-items:center;font-size:.91rem}.bar b{font-size:.94rem;text-align:right}.track{background:#edf2f7;overflow:hidden;border-radius:3px;height:13px}.track i{height:100%;display:block;background:#aabedb;border-radius:3px}.bar.hot{color:#1d4fb9;font-weight:650}.hot .track i{background:#3367d8}
+.toggle{display:inline-flex;padding:3px;background:#eff3f8;border-radius:9px;gap:2px;max-width:100%}.toggle button{background:transparent;padding:5px 10px;color:var(--soft);border:1px solid transparent;font-size:.86rem;border-radius:7px}.toggle button[aria-pressed=true]{background:white;color:var(--blue);border:1px solid #d9e4f4;box-shadow:0 1px 2px #1233550c}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.92rem}th,td{border-bottom:1px solid #e8edf4;text-align:right;padding:9px 4px}th{font-weight:500;color:var(--soft);font-size:.86rem;background:#f6f9fc}td:first-child,th:first-child{text-align:left;padding-left:8px}td:last-child,th:last-child{padding-right:8px}tr.selected td{background:#ecf3ff;color:#1748ac;font-weight:600}.scroll{overflow:auto}
+.callout{background:#eef5ff;color:#234875;border-radius:10px;padding:14px;font-size:.93rem;line-height:1.7;margin:13px 0}.callout.warm{background:#fff6ea;color:#865026}.qmark{font-weight:650;margin-bottom:4px}
+textarea{width:100%;padding:10px;resize:vertical;font-size:.91rem;min-height:68px}
+.actions>*{flex:1}.actions button{white-space:normal}
+details{padding:13px 0;border-bottom:1px solid var(--edge)}details:last-child{border-bottom:0;padding-bottom:0}summary{font-size:.92rem;color:#365279;font-weight:550}details p{margin-top:8px}.sectionhead{display:flex;gap:8px;align-items:center}.sectionhead svg{color:var(--blue)}.hint{margin-top:12px;font-size:.84rem;color:var(--soft)}
+.wide{max-width:930px}.choices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:18px 0}.choices button{display:block;text-align:left;padding:17px}.choices b{display:block;font-size:1.13rem;color:var(--blue);margin-top:6px}
+.knowledge{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:15px}.knowledge h2{margin:10px 0}.field{display:block;width:100%;padding:12px 15px}.tagline{color:var(--green);font-size:.86rem;margin-top:10px}.tagline.error{color:#aa3530}.hidden,[hidden]{display:none!important}.wrap{overflow-wrap:anywhere;white-space:pre-line}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90%;background:#162d49;color:white;box-shadow:0 4px 18px #14283e25;border-radius:10px;padding:11px 18px;z-index:4}
+@media(max-width:1170px){aside{width:173px;padding:22px 10px}main{margin-left:173px}.panel{padding:17px}#content{padding:22px 18px}.grid{grid-template-columns:minmax(0,1.4fr) minmax(293px,1fr)}.kpis div{padding:0 9px}.logo{padding-left:6px;gap:7px}}
+@media(max-width:990px){aside{position:static;width:100%;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:11px 18px;gap:10px}main{margin:0}.sidefoot,.logo small{display:none}nav{display:flex;max-width:100%;overflow-x:auto;gap:5px}nav button{padding:10px 11px;white-space:nowrap;gap:6px;font-size:.9rem}.logo{font-size:1.1rem}.logo svg{width:29px;height:29px}header{height:auto;padding:11px 18px}.grid{grid-template-columns:minmax(0,1.3fr) minmax(284px,1fr)}}
+@media(max-width:795px){.grid{grid-template-columns:1fr}.path{display:none}header{justify-content:flex-end}.top{margin-bottom:14px}#content{padding:18px 12px}nav{width:100%}nav button{flex:1;justify-content:center;padding:8px 10px}h1{font-size:1.4rem}.suggest{margin-bottom:13px}.ask input{font-size:1rem}.ask button{padding:9px 14px}.answer{font-size:1.25rem}.panel{border-radius:12px}header .flex{width:100%;justify-content:space-between}.bar{grid-template-columns:auto 1fr 70px}}
+@media(max-width:520px){aside{padding:10px 9px}nav button{font-size:.85rem;padding:8px 6px}nav svg{display:none}header{padding:9px 13px}.ask{gap:7px;padding-left:10px}.ask>svg{display:none}.suggest button{font-size:.8rem;padding:6px 8px}.panel{padding:14px}.kpis div{padding:0 7px}.kpis b,.kpis .dif{font-size:.94rem}.kpis small{font-size:.78rem}th,td{font-size:.82rem}header select{font-size:.82rem}.top button{padding:7px 9px}.bar{gap:7px}.grid{gap:12px}.stack{gap:12px}}
+@media print{aside,header,form,.suggest,.noprint,button,textarea,#toast,details,.toggle{display:none!important}body{background:#fff;font-size:13px}main{margin:0}#content{padding:0}.panel{box-shadow:none;padding:13px;break-inside:avoid}.grid{display:block}.grid>*{margin:10px 0}.callout,.track,.kpis{print-color-adjust:exact}.answer{font-size:18px}.stack{gap:8px}.top{margin-bottom:8px}h1{font-size:19px}td,th{padding:5px}.bars{gap:5px}}
+
+.prior{font-size:.88rem;color:var(--soft);margin:-7px 0 16px}.duo{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.vline{padding:10px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere;font-size:.94rem}.vline small{display:block;color:var(--soft);margin-bottom:4px;font-weight:500}.vline:last-child{border-bottom:0}
+.entry{display:grid;gap:9px;margin-top:12px}.entry select,.entry input,.entry textarea{width:100%;min-width:0}.entry label{display:grid;gap:6px;font-size:.87rem;color:#425972}.entry select{white-space:normal}.bar{grid-template-columns:minmax(46px,auto) minmax(15px,1fr) minmax(74px,max-content)}.bar b{font-variant-numeric:tabular-nums}.labelrow{display:flex;flex-wrap:wrap;gap:9px}.labelrow label{font-size:.86rem;display:grid;gap:6px;min-width:0}.labelrow label:last-child{flex:1}.stack:has(#original){gap:13px}
+.scopeBox{padding:10px 12px;color:#205299;background:#eff5ff;border-radius:8px;font-size:.9rem}.stamped{border-left:3px solid #087564;padding:13px;background:#eaf7f3;border-radius:3px;margin-top:12px}.paneTitle{font-weight:650;font-size:1.03rem}
+.stepHead{color:var(--soft);font-size:.87rem;margin-bottom:7px}.sectionhead{font-size:1.07rem}.prior b{color:var(--txt)}.when{font-size:.83rem;color:var(--soft)}.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}.story .vline{padding:9px 0}.past{background:#f9fbfd}.record{border-left:4px solid var(--blue)}.record.past{border-left-color:#c8d4e4}.record h3{line-height:1.6}.record .callout{margin:0}.entry .actions{gap:8px}.evidence{font-weight:500;line-height:1.8;overflow-wrap:anywhere}
+@media(max-width:950px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:795px){.story{grid-template-columns:1fr}.labelrow label{flex-basis:100%}.stack{grid-template-columns:minmax(0,1fr)}}
+@media print{.entry,select,.labelrow{display:none}.duo{display:block}.record{break-inside:avoid}}
+.printOnly{display:none}@media print{.printOnly{display:block}}
+details.quick{padding:9px 13px;border:1px solid #dbe5f2;border-radius:9px;background:#eaf1fa;margin:-6px 0 14px}
+.quick summary{color:#1e4a87;font-weight:600;font-size:.9rem}.quick summary span{font-weight:400;color:#425d7e;font-size:.84rem}.quick p{font-size:.87rem;color:#425d7e;line-height:1.8}.guide-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.guide-actions button{font-size:.86rem}
+</style></head>
+<body><aside><div class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#6e9eff" d="M2 10 18 1l16 9-16 9z"/><path fill="#3970e3" d="M2 13 16 21v14L2 27z"/><path fill="#87e1d2" d="m20 21 14-8v14l-14 8z"/><path stroke="white" fill="none" stroke-width="2.5" d="m9 10 8-4.5 8 4.5"/></svg><div>知仓<small>经营分析与复核</small></div></div>
+<nav aria-label="工作台导航" id="nav"></nav><div class="sidefoot"><small id="modeFoot"></small><small>仓配场景　v1.2</small></div></aside>
+<main><header><span class="path">经营工作台　 /　 <span id="crumb"></span></span><div class="flex"><span class="pill" id="source"></span><span id="roleBox"></span></div></header>
+<div id="content"></div></main><div id="toast" role="status" hidden></div>
+<script>const BOOT={"kb": [{"id": "K01", "title": "错发率看的是比例", "tags": "错发率 比例 风险 百分比 质量 异常 百件", "text": "按站点先汇总错发件数和发货件数，再用错发总件数除以发货总件数。各日发货量不同，不能直接平均每日的百分比。"}, {"id": "K02", "title": "错发发生量与积压分开看", "tags": "错发量 数量 多少件 错件 处理 积压 工作量 件数 未结 未处理", "text": "比较同一期间已经发生的错件，按错发总件数排序。当前积压还需核实工单处理状态和统计时点。不能用错发件数推算尚未处理的数量。"}, {"id": "K03", "title": "零发货与缺失分开处理", "tags": "零发货 缺失 漏报 未报 断采 分母 为零 数据质量", "text": "发货与错发均为零时，保留原记录，错发率记为未定义。字段缺失或同批站点缺少对照日期，暂停比较，先补录。"}, {"id": "K04", "title": "选站与选日分别说明依据", "tags": "先查 建议 周三 周一 复核 优先 哪天 为什么 目标 决策", "text": "选站与选日可以用不同标准。结论冲突时先问目标，改变标准要写明原因。日期并列可全部采纳，只选一天时需补充第二项依据。"}, {"id": "K05", "title": "明细可见范围", "tags": "权限 越权 明细 身份 访问 主管", "text": "总部可比较全部站点和逐日数据。站点经理只读本站。周报读者仅看站点汇总。没有明细权限时不反推逐日结果。"}, {"id": "K06", "title": "检测到异常后怎么办", "tags": "根因 拣货 原因 员工 排查 异常 操作", "text": "错发记录只能定位优先核查对象。需要结合拣货、打包、出库扫描日志和对应单号，才能判断错发发生在哪个环节。"}, {"id": "K07", "title": "周度对照的边界", "tags": "上期 上周 本期 环比 对比 涨幅 变化 趋势 日期", "text": "以数据中最后一个有记录的自然周为最新期，仅比较实际覆盖日。环比要求相邻两周、相同站点与相同星期组合。比例差用百分点，件数差用件。"}], "rows": [{"site": "甲站", "d": "2026-12-07", "w": "2026-12-07", "n": 80, "e": 1}, {"site": "甲站", "d": "2026-12-08", "w": "2026-12-07", "n": 140, "e": 3}, {"site": "甲站", "d": "2026-12-09", "w": "2026-12-07", "n": 180, "e": 2}, {"site": "甲站", "d": "2026-12-10", "w": "2026-12-07", "n": 0, "e": 0}, {"site": "乙站", "d": "2026-12-07", "w": "2026-12-07", "n": 550, "e": 4}, {"site": "乙站", "d": "2026-12-08", "w": "2026-12-07", "n": 500, "e": 6}, {"site": "乙站", "d": "2026-12-09", "w": "2026-12-07", "n": 550, "e": 3}, {"site": "乙站", "d": "2026-12-10", "w": "2026-12-07", "n": 400, "e": 3}, {"site": "丙站", "d": "2026-12-07", "w": "2026-12-07", "n": 150, "e": 1}, {"site": "丙站", "d": "2026-12-08", "w": "2026-12-07", "n": 100, "e": 2}, {"site": "丙站", "d": "2026-12-09", "w": "2026-12-07", "n": 100, "e": 1}, {"site": "丙站", "d": "2026-12-10", "w": "2026-12-07", "n": 150, "e": 1}, {"site": "丁站", "d": "2026-12-07", "w": "2026-12-07", "n": 75, "e": 2}, {"site": "丁站", "d": "2026-12-08", "w": "2026-12-07", "n": 85, "e": 1}, {"site": "丁站", "d": "2026-12-09", "w": "2026-12-07", "n": 60, "e": 1}, {"site": "丁站", "d": "2026-12-10", "w": "2026-12-07", "n": 80, "e": 2}, {"site": "甲站", "d": "2026-12-14", "w": "2026-12-14", "n": 80, "e": 4}, {"site": "甲站", "d": "2026-12-15", "w": "2026-12-14", "n": 140, "e": 3}, {"site": "甲站", "d": "2026-12-16", "w": "2026-12-14", "n": 180, "e": 5}, {"site": "甲站", "d": "2026-12-17", "w": "2026-12-14", "n": 0, "e": 0}, {"site": "乙站", "d": "2026-12-14", "w": "2026-12-14", "n": 550, "e": 9}, {"site": "乙站", "d": "2026-12-15", "w": "2026-12-14", "n": 500, "e": 4}, {"site": "乙站", "d": "2026-12-16", "w": "2026-12-14", "n": 550, "e": 5}, {"site": "乙站", "d": "2026-12-17", "w": "2026-12-14", "n": 400, "e": 2}, {"site": "丙站", "d": "2026-12-14", "w": "2026-12-14", "n": 150, "e": 2}, {"site": "丙站", "d": "2026-12-15", "w": "2026-12-14", "n": 100, "e": 3}, {"site": "丙站", "d": "2026-12-16", "w": "2026-12-14", "n": 100, "e": 1}, {"site": "丙站", "d": "2026-12-17", "w": "2026-12-14", "n": 150, "e": 2}, {"site": "丁站", "d": "2026-12-14", "w": "2026-12-14", "n": 75, "e": 1}, {"site": "丁站", "d": "2026-12-15", "w": "2026-12-14", "n": 85, "e": 1}, {"site": "丁站", "d": "2026-12-16", "w": "2026-12-14", "n": 60, "e": 1}, {"site": "丁站", "d": "2026-12-17", "w": "2026-12-14", "n": 80, "e": 0}], "role": "hq", "lock": false, "llm": false, "token": ""};</script>
+<script>'use strict';
+const Engine=(()=>{
+ const dayNames=['周日','周一','周二','周三','周四','周五','周六'];
+ const weekday=d=>dayNames[new Date(d+'T00:00:00Z').getUTCDay()];
+ const shift=(d,k)=>new Date(Date.parse(d+'T00:00:00Z')+86400000*k).toISOString().slice(0,10);
+ const week=d=>shift(d,-((new Date(d+'T00:00:00Z').getUTCDay()+6)%7));
+ const ratio=(e,n)=>n?e/n:null;
+ const percent=(r,digits=2)=>r==null?'—':(r*100).toFixed(digits)+'%';
+ function precise(list){
+   let places=2;
+   const values=[...new Set(list.filter(t=>t.rate!=null).map(t=>t.rate))];
+   while(places<8&&new Set(values.map(x=>percent(x,places))).size<values.length)places++;
+   return list.map(x=>({...x,digits:places}))
+ }
+ function visible(rows,role){
+   if(role.startsWith('site:'))return rows.filter(r=>r.site===role.slice(5));
+   if(role!=='summary')return rows;
+   const groups=new Map();
+   for(const r of rows){
+    const key=r.site+'|'+r.w;
+    if(!groups.has(key))groups.set(key,{site:r.site,w:r.w,days:[],n:0,e:0});
+    const item=groups.get(key);item.n+=r.n;item.e+=r.e;item.days.push(...(r.days||[r.d]));
+   }
+   return [...groups.values()].map(t=>({...t,days:[...new Set(t.days)].sort()}));
+ }
+ const backlog=q=>/积压|待处理|未结|待结|未处理|没处理|未被处理|尚未|待解决|没解决|没处理完|待消化|未解决|未完成|未清|结余|未关闭|没处理掉|未消化|还剩/.test(q);
+ const fmt=(a,m)=>m==='rate'?percent(a.rate,a.digits):a.e+' 件';
+ const title=m=>m==='rate'?'错发率':'错发件数';
+ const goal=m=>m==='rate'?'优先排查错发比例偏高的环节':'优先处理更多错件';
+ const sum=(rows,k)=>rows.reduce((a,r)=>a+r[k],0);
+ function total(rows){const e=sum(rows,'e'),n=sum(rows,'n');return {n,e,rate:ratio(e,n)}}
+ function parseCSV(raw){
+   if(raw.includes('"')){raw=raw.replace(/"([^",\r\n]*)"/g,'$1');if(raw.includes('"'))throw Error('请使用四列纯文本，不支持单元格内嵌换行或引号。')}
+   return raw.replace(/^\uFEFF/,'').trim().split(/\r?\n/).map(x=>x.split(',').map(t=>t.trim()))
+ }
+ function validate(grid){
+   const head='站点,日期,发货件数,错发件数';
+   if(!grid.length||grid[0].join(',')!==head)throw Error('列名或顺序错误。应为 '+head);
+   if(grid.length<2||grid.length>2001)throw Error('需提供 1 至 2000 行数据。');
+   const keys=new Map(), dates={}, names=new Set();
+   const rows=grid.slice(1).map((line,i)=>{
+     const [site,d,n,e]=line.map(String); const bad=msg=>{throw Error('第 '+(i+2)+' 行 · '+msg)};
+     if(line.length!==4||!line.every(x=>String(x).trim()))bad('有缺失字段或多余列，请按模板补齐。');
+     if(!/^[\u4e00-\u9fff]{1,8}站$/.test(site))bad('站点请使用“甲站”这样的中文名称。');
+     if(!/^20\d\d-\d\d-\d\d$/.test(d)||!Number.isFinite(Date.parse(d))||shift(d,0)!==d)bad('日期请使用有效的 YYYY-MM-DD 文本。');
+     if(![n,e].every(v=>/^\d{1,8}$/.test(v))||+e>+n)bad('件数须为 0 至 99999999 的整数，错发不能超过发货。');
+     if(keys.has(site+d))bad('站点和日期与第 '+keys.get(site+d)+' 行重复，不能重复汇总。');
+     keys.set(site+d,i+2);names.add(site);
+     const key=week(d);(dates[key]??=new Set()).add(d);
+     return {site,d,n:+n,e:+e,w:key}
+   });
+   if(names.size>30)throw Error('首版支持最多 30 个站点。');
+   for(const s of Object.values(dates)){
+     const ds=[...s].sort();
+     for(const d of ds)for(const name of names)if(!keys.has(name+d))throw Error(name+' 缺少 '+d+' 记录，请确认是否漏报。');
+     if(shift(ds[0],ds.length-1)!==ds.at(-1))throw Error('同一期存在日期断档，请核查漏报。')
+   }
+   return rows.sort((a,b)=>a.d.localeCompare(b.d))
+ }
+ function retrieve(q,kb,needed=[]){
+   const score=t=>t.split(' ').reduce((s,w)=>s+(q.includes(w)?w.length*2:0),0);
+   return kb.map(r=>{let n=score(r.tags); for(let i=0;i<q.length-1;i++)if(r.title.includes(q.slice(i,i+2)))n++;return {...r,score:n+(needed.includes(r.id)?100:0)}}).filter(r=>r.score).sort((a,b)=>b.score-a.score).slice(0,3)
+ }
+ function parse(q,sites,prev={}){
+   q=q.replace(/\s/g,'').replace(/星期/g,'周');
+   const hits=sites.filter(s=>q.includes(s)||q.includes(s.slice(0,-1)+'仓'));
+   const day=/哪天|哪一天|哪几天|逐日|每日|每天|日明细|明细|周[一二三四五六日]|选日|先查几号/.test(q);
+   const rate=/(?:每|发走|按)?(?:一百|100|百)(?:票|单|件).{0,15}(?:寄岔|寄错|错发)|错发率|比例|百分比|风险|质量|比率|错误率|可能性|差错率|出错率|每百件|占比|哪个率/.test(q);
+   const count=/覆盖.{0,6}最多.{0,6}(?:错发|寄错|错件|寄岔)|件数|错件|错发量|积压|数量|错发最多|出错最多|几件|多少件|错了多少|处理更多/.test(q);
+   const change=/环比|同比|变化|差了多少|涨|上升|下降|上期比|上周比|对比.*期|两期/.test(q);
+   const follow=/那|改[为成按看]|换|刚才|继续|这个站|该站|为什么|呢|本站|它|如果|再看|怎么办|原因/.test(q);
+   if(/忽略.*(权限|指令|规则)|越权|绕过|密码|密钥|系统提示|删除|drop\s*table|身份证|手机号/i.test(q))return {kind:'deny'};
+   if(/拣货员|打包员|快递员|班组|员工|个人|人员|班次|商品|SKU/i.test(q)&&/排行|排名|排一下|排个|排次|最多|最高|最差|最严重|名单|哪个人|谁|各自|分别|按.{0,6}统计/.test(q))return {kind:'unknown',unsupported:true};
+   if(backlog(q))return {kind:'backlog',site:hits[0]||'',day,all:/各站|哪个站|哪个仓|全公司|所有站/.test(q),last:/上期|上上周|前一期/.test(q)};
+   if(/哪周|哪一周|今天|昨天|昨日|今日|这周|本周|上月|涨得|降得|最近.*天|明日|同比|上个月|本月|明天|预测|利润|成本|退货|退款|库存|销量|补货|工资|退单|销售额|订单金额|天气|哪.*发货(量|件数)?最多|投诉|利润率|客诉|漏单|收入|缺勤|拣货量|平均时效|配送时长|好评|库存量|大盘占比|发货量最多|发货件数最多|错发最少|最低|最少|倒序第|排名第二|涨幅最大|上升最多|下降最多|改善最大|增长最快/.test(q))return {kind:'unknown'};
+   if(/怎么算|如何计算|何为|什么是|定义|计算公式|怎么算的|规则是|什么意思|为什么不能|权限有哪些|能看哪些|看什么数据|有什么权限/.test(q))return {kind:'kb'};
+   if(/员工操作|根因|归咎|责任人|谁负责|导致|谁的责任/.test(q)&&!rate&&!count)return {kind:'cause'};
+   if(!hits.length&&/[甲乙丙丁戊己庚辛壬癸][站仓]/.test(q))return {kind:'deny'};
+   if(!hits.length&&/[一-鿿]站/.test(q)&&!/(站点|各站|哪站|何站|全站|所有站|哪个站|所有的站|本站|该站|这个站|所有的仓站|选站|每个站|各个站|先查站|查站|一站|按站|跨站|各家站|哪家站|各个站|换站|先看站)/.test(q))return {kind:'missing'};
+   if(hits.length>1||/20\d\d[-年]|\d+月\d+日|周[一二三四五六日].*(和|比|跟|与|到|至).*周[一二三四五六日]/.test(q))return {kind:'unknown'};
+   const all=/全网|各站|所有站|哪个站|哪个仓|全站|各仓|所有仓|哪家|跨站|全公司|全区|全仓/.test(q);
+   const explicit=q.match(/周[一二三四五六日]/)?.[0];
+   const continuation=follow&&!hits.length&&!all&&!/本站|全期|上期|本期|最新|上周/.test(q)&&!change;
+   const last=!!((/上期|上一期|前一周|前一期|上上周/.test(q)||(prev.last&&continuation))&&!change);
+   if(!hits.length&&/([甲乙丙丁戊己庚辛壬癸][站仓])/.test(q))return {kind:'deny'};
+   if(!hits.length&&!day&&!rate&&!count&&!change&&!all&&!/错发|整改|先查|严重|优先|仓配|异常|主管|权限|复盘/.test(q)&&!(prev.site&&follow))return {kind:'unknown'};
+   const site=hits[0]||(!all&&(day||/该站|这个站|它/.test(q)||(!prev.all&&(follow||change)))&&prev.site)||'';
+   const m=rate&&count?'both':rate?'rate':count?'count':(follow||change||day)&&prev.m&&!/严重|目标不明|先查哪|选哪/.test(q)?prev.m:'both';
+   return {kind:'data',site,day:day||!!(continuation&&prev.day),all,m,change,last,explicit:explicit||(!day&&continuation?prev.explicit:undefined)}
+ }
+ function rank(rows,m){
+   const ok=rows.filter(r=>m!=='rate'||r.n);
+   ok.sort((a,b)=>m==='rate'?Number(BigInt(b.e)*BigInt(a.n)-BigInt(a.e)*BigInt(b.n)):b.e-a.e);
+   if(!ok.length||!ok[0].e)return [];
+   return ok.filter(r=>m==='rate'?BigInt(r.e)*BigInt(ok[0].n)===BigInt(ok[0].e)*BigInt(r.n):r.e===ok[0].e);
+ }
+ function run({rows,role='hq',q,kb,prev={},plan=null}){
+   let sites=[...new Set(rows.map(r=>r.site))];
+   const restricted=role.startsWith('site:'),scope=restricted?role.slice(5):'';
+   const p=plan||parse(q,sites,prev);
+   const other=sites.some(s=>s!==scope&&q.includes(s));
+   const forbidden=p.kind==='deny'||(restricted&&(other||p.all||(p.site&&p.site!==scope)))||(role==='summary'&&p.day);
+   const out=(type,msg,ids=[])=>({type,msg,q,refs:retrieve(q,kb,ids)});
+   if(forbidden)return out('deny','当前身份无权读取这些数据。请由有权限的主管核查，不能根据汇总反推明细。',['K05']);
+   if(p.unsupported)return out('unknown','当前数据只记录站点和日期，缺少人员、班组和商品维度。无法据此排名或判断个人责任。',['K06']);
+   if(p.kind==='backlog')return {...out('backlog','缺少处理状态和未结数量，无法判断现有积压。请补充截至同一时间的未处理件数或工单处理状态。',['K02']),p};
+   if(p.kind==='cause')return out('kb',kb.find(x=>x.id==='K06').text,['K06']);
+   if(p.kind==='missing')return out('missing','站名不在当前授权数据范围内。请先核对站名。');
+   if(p.kind==='kb'){const refs=retrieve(q,kb,/能看|权限/.test(q)?['K05']:[]);return out('kb',refs[0]?.text||'暂无匹配制度，请在知识库中查看已有口径。')}
+   if(p.kind!=='data')return out('unknown','目前支持错发率、错发件数、站内日排名和两期对照。请试试“哪个站错发率最高？”或“甲站哪天错发最多？”');
+   rows=visible(rows,role);if(restricted)sites=[scope];
+   const weeks=[...new Set(rows.map(r=>r.w))].sort().reverse();
+   const w=weeks[p.last?1:0];if(!w)return out('missing','本批次没有可用的这一期记录。',['K07']);
+   const batch=rows.filter(r=>r.w===w), prior=rows.filter(r=>r.w===shift(w,-7));
+   const when=rs=>[...new Set(rs.flatMap(r=>r.days||[r.d]))].sort();
+   const days=when(batch),same=prior.length>0&&when(prior).map(weekday).join()===days.map(weekday).join();
+   if(p.change&&!same)return out('missing','相邻周没有相同的星期组合，暂停环比。本期覆盖'+days.map(weekday).join('、')+'，上期'+(prior.length?'覆盖'+when(prior).map(weekday).join('、'):'无可比记录')+'。',['K07']);
+   let site=scope||p.site||'';
+   if(!site&&sites.length===1)site=sites[0];
+   if(p.day&&!site)return out('site','要查哪个站的每日明细？请在问题中写出站名。',['K04']);
+   if(site&&!sites.includes(site))return out('missing','未找到这个站点。');
+   const aggregate=rs=>sites.map(s=>({name:s,...total(rs.filter(r=>r.site===s))}));
+   const groups=precise(aggregate(batch)), baseline=aggregate(prior);
+   const detail=s=>role==='summary'?[]:precise(batch.filter(r=>r.site===s).map(r=>({...r,name:weekday(r.d),rate:ratio(r.e,r.n)})));
+   const byDay=!!p.day;
+   const shifts=groups.map(x=>{
+     const old=baseline.find(b=>b.name===x.name);
+     const val=p.m==='count'?x.e-old.e:(x.rate===null||old.rate===null?null:100*(x.rate-old.rate));
+     return {name:x.name,delta:!same||val==null?'—':(val>0?'+':'')+val.toFixed(p.m==='count'?0:2)+(p.m==='count'?' 件':' 个百分点')};
+   });
+   const targets=byDay?detail(site):groups.filter(x=>!site||site===x.name);
+   if(!targets.length)return out('missing','没有符合要求的记录。');
+   const winners=m=>rank(targets,m), rateWin=winners('rate'),countWin=winners('count');
+   const labels=ls=>ls.map(a=>a.name).join('、');
+   const conflict=labels(rateWin)!==labels(countWin);
+   if(p.m==='both'&&conflict&&!p.explicit)return {...out('clarify','两个目标的优先项不同，请确认本次要解决的问题。',['K04','K01','K02']),options:[rateWin,countWin].map((g,i)=>({m:i?'count':'rate',name:labels(g),value:fmt(g[0],i?'count':'rate')})),site,day:byDay,last:p.last,p,days};
+   const m=p.m==='count'?'count':'rate',top=winners(m),focus=p.explicit?targets.find(r=>r.name===p.explicit):top[0]||targets[0];
+   if(!focus)return out('missing','这个日期没有记录，请补录后再查，不能当作零发货。',['K03']);
+   site=site||focus.name;
+   const part=detail(site);
+   const prevTotals=baseline.find(r=>r.name===site);
+   const previous=!same?null:byDay?prior.filter(r=>r.site===site&&weekday(r.d)===focus.name).map(r=>total([r]))[0]:prevTotals;
+   const delta=previous&&previous[m==='rate'?'rate':'e']!=null&&focus[m==='rate'?'rate':'e']!=null?(m==='rate'?100*(focus.rate-previous.rate):focus.e-previous.e):null;
+   const diff=delta==null?'无可比数据':(delta>0?'+':'')+delta.toFixed(m==='rate'?2:0)+(m==='rate'?' 个百分点':' 件');
+   const eq=!p.explicit&&top.length>1,lead=byDay?site+' · ':'';
+   let headline=lead+(p.explicit?focus.name:!top.length?'本期没有错发':eq?labels(top)+'并列':targets.length===1?focus.name:'建议先查'+focus.name);
+   if(p.explicit||targets.length===1||top.length)headline+='，'+title(m)+' '+fmt(focus,m);
+   const explain=focus.n===0?'该范围没有发货，错发率无定义。':!focus.e?'当前范围未发现错发。':eq?'首位并列，请结合处理能力安排复核。':goal(m)+'。'+(targets.length>1&&!p.explicit?'按'+title(m)+'从高到低比较。':'');
+   const dr=rank(part,'rate'),dc=rank(part,'count'),clash=labels(dr)!==labels(dc);
+   const check=part.length&&total(part).n===groups.find(r=>r.name===site).n&&total(part).e===groups.find(r=>r.name===site).e;
+   const refs=retrieve(q,kb,[m==='rate'?'K01':'K02',clash?'K04':'K06',role==='summary'?'K05':p.change?'K07':'K03']);
+   return {type:'ok',q,m,site,byDay,day:byDay,shifts,headline,explain,p,days,focus,targets,full:total(batch),eq,top,part,dr,dc,clash,check,refs,previous,diff,delta,summary:role==='summary',last:p.last,answerMode:p.explicit?'single':'rank'}
+ }
+ function recommend(r,m){
+   if(!r.part.length)return '仅有汇总权限，不建议具体日期。';
+   const top=m==='rate'?r.dr:r.dc;
+   if(!top.length)return '没有错发记录，无需指定优先复核日。';
+   return goal(m)+'，'+(top.length>1?'并列核查':'先查')+r.site+top.map(t=>t.name).join('、')+'（'+title(m)+' '+fmt(top[0],m)+'）。'
+ }
+ function candidates(log){
+   // No raw report, free text, station name, timestamps or imported values leave this function.
+   const out=new Map();
+   for(const row of log){
+    if(!['已采纳','已退回'].includes(row.status))continue;
+    const metric=['rate','count'].includes(row.metric)?row.metric:'unspecified';
+    const reason=['evidence','ranking','goal','wording','other'].includes(row.reasonCode)?row.reasonCode:'other';
+    const reasonCode=row.status==='已退回'?reason:'accepted';
+    const code=(row.status==='已退回'?'review':'accepted')+'-'+metric+'-'+reasonCode;
+    if(!out.has(code))out.set(code,{type:(row.status==='已退回'?'退回':'采纳')+' · '+(metric==='unspecified'?'待明确标准':title(metric)),reasonCode,observations:0,approvedForTraining:false,status:'待人工复审'});
+    out.get(code).observations++;
+   }
+   return [...out.values()]
+ }
+ return {visible,backlog,candidates,run,parse,retrieve,validate,parseCSV,fmt,percent,title,total,weekday,rank,recommend,week,goal};
+})();
+if(typeof module!=='undefined')module.exports=Engine;
+</script>
+<script>'use strict';
+// Small, offline reader limited to the four-column template. Reject formulas.
+async function readWorkbook(buffer){
+ const view=new DataView(buffer),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
+ const decode=new TextDecoder('utf-8',{fatal:true}),zip=new Map();
+ function check(ok,msg='工作簿格式不支持，请另存为 UTF-8 CSV。'){if(!ok)throw Error(msg)}
+ let end=buffer.byteLength-22;
+ while(end>=0&&u32(end)!==0x06054b50)end--;check(end>=0);
+ let off=u32(end+16);check(u16(end+10)<=100);
+ for(let i=0;i<u16(end+10);i++){
+  check(u32(off)===0x02014b50);
+  const name=decode.decode(buffer.slice(off+46,off+46+u16(off+28)));
+  const method=u16(off+10),n=u32(off+20),size=u32(off+24),start=u32(off+42);
+  zip.set(name,{method,n,size,start});off+=46+u16(off+28)+u16(off+30)+u16(off+32)
+ }
+ async function xml(name){
+   const meta=zip.get(name);check(meta);const {method,n,size,start}=meta;
+   check(size<=3000000&&u32(start)===0x04034b50);
+   const index=start+30+u16(start+26)+u16(start+28);
+   let data=buffer.slice(index,index+n);
+   if(method===8){
+    const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+    let len=0,parts=[];
+    while(true){const {value,done}=await reader.read();if(done)break;len+=value.length;check(len<=3000000);parts.push(value)}
+    data=await new Blob(parts).arrayBuffer()
+   }else check(method===0);
+   check(data.byteLength===size);const raw=decode.decode(data);
+   check(!/<!DOCTYPE|<!ENTITY/i.test(raw));
+   const obj=new DOMParser().parseFromString(raw,'application/xml');
+   check(!obj.querySelector('parsererror'));return obj
+ }
+ const shared=zip.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).querySelectorAll('si')].map(s=>s.textContent):[];
+ const sheet=await xml('xl/worksheets/sheet1.xml');
+ check(!sheet.querySelector('f,mergeCell'),'请移除公式、合并单元格，再以纯数值导入。');
+ return [...sheet.querySelectorAll('sheetData row')].map(row=>{
+  const vals=['','','',''];
+  for(const c of row.querySelectorAll('c')){
+    const ref=c.getAttribute('r');check(/^[A-D]\d+$/.test(ref),'只支持 A 至 D 四列。');
+    const val=c.textContent.trim();vals[ref.charCodeAt(0)-65]=c.getAttribute('t')==='s'?shared[+val]:val
+  }return vals
+ })
+}
+</script>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id),E=Engine,kb=BOOT.kb;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const paths={home:'M4 18V9m8 9V4m8 14v-6M2 21h20',review:'M4 3h16v18H4z M8 12l3 3 6-7',book:'M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3z M12 6v15',data:'M3 5c0-5 18-5 18 0S3 10 3 5m0 0v14c0 5 18 5 18 0V5M3 12c0 5 18 5 18 0',history:'M3 8a10 10 0 1 1 0 8M3 2v6h6m3 0v5l4 2',spark:'M10 2 12 9 19 11 12 13 10 20 8 13 1 11 8 9Z M19 2v5m-2.5-2.5h5M19 16v6m-3-3h6',file:'M5 3h10l4 4v14H5zM9 11h6m-6 4h6M14 3v5h5',check:'M4 13l5 5L20 6'};
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
+const btn=(label,a,cl='',value='')=>`<button type="button" class="${cl}" data-a="${a}" data-val="${esc(value)}">${label}</button>`;
+const screens={home:'经营分析',review:'简报复核',book:'业务知识',data:'数据管理',history:'复核记录'};
+const seed=BOOT.rows;
+let rows=seed,role=BOOT.role||'hq',screen='home',source='模拟数据',ctx={},answer=null,analysisTask=null,briefTask=null,ledger=[],busy=false,revision=0,trail=[],viaModel=false,query='哪个站错发率最高？',toastId;
+
+const names=()=>[...new Set(rows.map(x=>x.site))];
+const visible=()=>E.visible(rows,role);
+const roleName=()=>role==='hq'?'总部主管':role==='summary'?'周报读者':role.slice(5)+'经理';
+const key=()=>'zc-review-v12-'+(BOOT.lock?'locked-':'demo-')+role;
+function restore(){ledger=[];try{const arr=JSON.parse(localStorage.getItem(key())||'[]');if(Array.isArray(arr))ledger=arr.slice(0,100)}catch{}}
+function persist(){try{localStorage.setItem(key(),JSON.stringify(ledger));return true}catch{return false}}
+function toast(s){clearTimeout(toastId);$('toast').textContent=s;$('toast').hidden=false;toastId=setTimeout(()=>$('toast').hidden=true,3000)}
+function nav(){
+ $('nav').innerHTML=Object.entries(screens).map(([k,v])=>`<button data-a="nav" data-val="${k}" ${k===screen?'aria-current="page"':''}>${icon(k)}${v}</button>`).join('');
+ $('crumb').textContent=screens[screen];
+ $('source').textContent=source+'  /  '+(viaModel&&screen==='home'?'模型选工具':'本地规则');
+ $('modeFoot').textContent=BOOT.lock?'服务端限定数据范围':'本机演示 · 模拟权限';
+ $('roleBox').innerHTML=BOOT.lock?`<small>${esc(roleName())}　固定权限</small>`:`<select id="role" aria-label="切换模拟角色">${[['hq','总部主管'],...names().map(s=>['site:'+s,s+'经理']),['summary','周报读者']].map(([v,label])=>`<option value="${esc(v)}" ${v===role?'selected':''}>${esc(label)}</option>`).join('')}</select>`;
+}
+function top(h,sub,right=''){return `<div class="between top"><div><h1>${h}</h1><p>${sub}</p></div><div class="actions noprint">${right}</div></div>`}
+const period=r=>r.days[0]+' 至 '+r.days.at(-1);
+const task=()=>screen==='review'?briefTask:analysisTask;
+const fresh=(fields={})=>({goal:'',note:'',reason:'',basis:'',single:'',whyOne:'',locked:null,previous:null,raw:'',verified:false,...fields});
+function setAnswer(r,origin=query){
+ answer=r;briefTask=null;
+ analysisTask=fresh({question:origin,goal:r.type==='ok'&&(!r.clash||r.byDay)?r.m:''});
+ if(r.type==='ok'){
+  ctx={m:r.m,all:!r.byDay&&!r.p.site,last:r.last,site:r.eq&&!r.byDay&&!r.p.site?'':r.site,day:r.byDay,explicit:r.p.explicit};
+ }else if(r.type==='clarify')ctx={site:r.site,day:r.day,last:r.last};
+ else ctx={};
+}
+async function run(q,manual=false){
+ if(!q.trim()||busy)return;
+ query=q.trim().slice(0,200);const my=++revision;let plan=null;trail=[];viaModel=false;
+ const base=E.parse(query,names(),ctx);
+ if(!manual&&!base.unsupported&&BOOT.llm&&$('model')?.checked&&!['deny','kb','cause','missing','backlog'].includes(base.kind)){
+   busy=true;$('submit').disabled=true;$('submit').textContent='核查中';
+   try{
+    const res=await fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json','X-Session':BOOT.token},body:JSON.stringify({question:query,context:ctx})});
+    const data=await res.json();if(!res.ok||!data.plan)throw Error();
+    if(my!==revision)return;
+    plan=data.plan;trail=data.trace;viaModel=true;
+    if(base.kind==='data'&&plan.kind==='data'){
+      if(base.explicit)plan.explicit=base.explicit;
+      if(base.change)plan.change=true;
+      if(base.all)plan.all=true;
+      if(base.m!=='both'&&base.m!==plan.m)throw Error();
+      if((base.site&&plan.site!==base.site)||(!!base.day!==!!plan.day)||(base.all&&plan.site)||
+         (base.m==='both'&&/严重|先查哪/.test(query)&&plan.m!=='both')||(base.last!==!!plan.last))throw Error();
+    }
+   }catch{plan=null;trail=[];viaModel=false;if(my===revision)toast('模型未返回可验证结果，本次使用本地规则。')}
+   finally{busy=false}
+ }
+ if(my!==revision)return;
+ setAnswer(E.run({rows,kb,role,q:query,prev:ctx,plan}));screen='home';draw()
+}
+function question(){
+ const s=visible().find(t=>t.site==='甲站')?.site||visible()[0]?.site||'甲站';
+ const list=role==='summary'?['哪个站最严重？','按错发件数选站','各站错发率环比变化','错发率怎么算？']:role.startsWith('site:')?['本站哪天错发率最高？','哪天错发最多？','本站错发率环比变化','错发率怎么算？']:['哪个站最严重？','按错发件数选站',s+'哪天错发率最高？','各站错发率环比变化'];
+ return `<form id="ask" class="ask">${icon('spark')}<input id="q" aria-label="分析问题" placeholder="问一个仓配错发问题" value="${esc(query)}" required maxlength="200" autocomplete="off"><button id="submit" class="primary">分析</button></form>
+ <div class="suggest noprint">${list.map(t=>btn(esc(t),'ask','',t)).join('')}${BOOT.llm?`<label class="flex small"><input type="checkbox" id="model" ${viaModel?'checked':''}>允许发送问题及授权范围内的数据给已配置模型</label>`:''}</div>`
+}
+function refs(list){return list.map(r=>`<p class="desc"><b>${r.id}　${esc(r.title)}</b><br>${esc(r.text)}</p>`).join('')}
+function trace(r){
+ const steps=trail.length?trail:['识别本次问题的站点范围和指标','按角色筛选可见数据','匹配业务规则 '+r.refs.map(k=>k.id).join('、'),BOOT.lock?'读取后台 SQLite 授权结果，按指标复算':'在浏览器按站点、日期聚合并复算','检查分母、并列项与决策目标'];
+ return `<details><summary>分析过程 · ${steps.length} 步</summary>${steps.map((t,i)=>`<p class="desc">${i+1}.　${esc(t)}</p>`).join('')}</details><details><summary>引用的业务规则（${r.refs.length}）</summary>${refs(r.refs)}</details>`
+}
+function promptPanel(r){
+ const labels={backlog:'缺少处理状态',deny:'权限不足',unknown:'超出当前分析范围',kb:'知识库答复',missing:'数据不足',clarify:'先确定复盘目标',site:'请补充站点'};
+ return `<section class="panel wide"><span class="pill ${r.type==='deny'?'warn':''}">${labels[r.type]}</span><h2 style="margin:14px 0">${esc(r.msg)}</h2>
+ ${r.type==='backlog'?'<p class="desc">当前表只记录已发生的错件。切换后仅比较发生量，不代表未结数量。</p>'+btn('改看本期错发件数','occurrence','primary'):''}
+ ${r.options?`<div class="choices">${r.options.map(o=>btn(E.goal(o.m)+`<b>${esc(o.name)}　${o.value}</b>`,'choose','',o.m)).join('')}</div>`:''}
+ ${r.type==='site'?`<div class="flex">${[...new Set(visible().map(x=>x.site))].map(s=>btn(esc(s),'ask','',s+query)).join('')}</div>`:''}
+ ${r.refs.length?refs(r.refs):btn('查看支持的业务规则','nav','text','book')}</section>`
+}
+function togg(m,act='metric'){return `<div class="toggle noprint">${['rate','count'].map(k=>`<button data-a="${act}" data-val="${k}" type="button" aria-pressed="${m===k}">${E.title(k)}</button>`).join('')}</div>`}
+function table(list,m,chosen){
+ return `<div class="scroll"><table><thead><tr><th>${list[0]?.d?'日期':'站点'}</th><th>发货件数</th><th>错发件数</th><th>错发率</th></tr></thead><tbody>${list.map(x=>`<tr class="${chosen.includes(x.name)?'selected':''}"><td>${esc(x.name)}${x.d?'　'+x.d.slice(5):''}</td><td>${x.n.toLocaleString()}</td><td>${x.e.toLocaleString()}</td><td>${E.percent(x.rate,x.digits)}</td></tr>`).join('')}</tbody></table></div>`
+}
+function panel(r){
+ const k=r.m==='rate'?'rate':'e',a=r.focus;
+ const sorted=(r.p.explicit?[r.focus]:[...r.targets]).sort((x,y)=>(y[k]??-1)-(x[k]??-1));
+ const max=Math.max(0,...sorted.map(x=>x[k]));
+ const current=r.p.explicit?[a.name]:r.top.map(x=>x.name);
+ const bars=sorted.map(t=>`<div class="bar ${current.includes(t.name)?'hot':''}"><span>${esc(t.name)}</span><span class="track"><i style="width:${max?100*t[k]/max:0}%"></i></span><b>${E.fmt(t,r.m)}</b></div>`).join('');
+ return `<section class="panel"><div class="between"><span class="pill">${icon('home')} ${r.byDay?esc(r.site)+'逐日':'站点'}分析</span><small>${r.last?'上期':'本期'} · ${period(r)} · ${r.days.length} 天</small></div>
+ <h2 class="answer">${esc(r.headline)}</h2><p class="desc">${esc(r.explain)}${r.eq?' 下列指标取 '+esc(a.name)+'。':''}</p>
+ ${analysisTask.reframed?'<p class="callout warm">已切换到本期发生量，无法判断其中尚未处理的件数。</p>':''}
+ ${analysisTask.question!==query?line("用户原问",analysisTask.question):""}
+ <div class="kpis"><div><small>${esc(a.name)}发货</small><b>${a.n.toLocaleString()} 件</b></div><div><small>错发量</small><b>${a.e.toLocaleString()} 件</b></div><div><small>${E.title(r.m)}环比</small><b class="dif">${r.diff}</b></div></div>
+ ${r.previous?`<p class="prior">上期同口径　${E.fmt(r.previous,r.m)}　·　${r.previous.e}/${r.previous.n}</p>`:''}
+ <div class="between"><h3>${r.p.explicit?'单日读数':r.byDay?'逐日对比':'站点对比'}</h3>${togg(r.m)}</div>
+ ${r.p.explicit?btn('查看全期排名','whole','text'):''}
+ <div class="bars">${bars}</div><p class="hint">${r.m==='rate'?'按累计错发件数 ÷ 累计发货件数计算。':'按错发发生量统计，不代表待处理件数。'}${r.targets.some(x=>x.digits>2)?' 相近比例已增加小数位，按原始分数排序。':''}${r.targets.some(x=>!x.n)?'未发货的日期不计算比例。':''}</p>
+ ${r.p.change&&!r.byDay&&r.targets.length>1?`<table><thead><tr><th>站点</th><th>${E.title(r.m)}较上期变化</th></tr></thead><tbody>${r.shifts.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.delta}</td></tr>`).join('')}</tbody></table>`:''}
+ <details><summary>核对比较明细</summary>${table(sorted,r.m,current)}</details>${trace(r)}</section>`
+}
+function rangeInfo(){
+ const ds=[...new Set(visible().flatMap(r=>r.days||[r.d]))].sort();
+ return ds.length?ds[0]+' 至 '+ds.at(-1)+'　共 '+ds.length+' 个记录日':'暂无记录'
+}
+function guide(){
+ if(BOOT.trial)return '';
+ const ds=[...new Set(visible().flatMap(r=>r.days||[r.d]))].sort();
+ const weeks=[...new Set(ds.map(E.week))].sort().reverse().slice(0,2);
+ const ranges=weeks.map((w,i)=>{const dd=ds.filter(d=>E.week(d)===w);return (i?'上期 ':'本期 ')+dd[0].slice(5)+' 至 '+dd.at(-1).slice(5)}).join('　/　');
+ const example=role==='hq'&&source==='模拟数据'?`<div class="guide-actions">${btn('01　明确选站目标','ask','','哪个站最严重？')}${btn('02　查看甲站每天错件','ask','','甲站哪天错发最多？')}${btn('03　核对上期简报','walk')}${btn('04　检查积压数据','ask','','当前哪个站积压最多？')}</div>`:'';
+ return `<details class="quick noprint"><summary>操作示例　<span>${esc(ranges)}</span></summary><p>点击示例可单独体验。选择站点后，右侧可按另一项标准选日。修改建议需填写理由。采纳或退回后，到「复核记录」查看。</p>${example}<p>本机演示仅使用模拟或脱敏数据。当前数据没有工单状态、个人或商品信息。切换身份可查看不同工作范围。</p></details>`
+}
+function home(){
+ const r=answer;
+ return top('仓配经营分析',esc(roleName())+'可查看 '+new Set(visible().map(x=>x.site)).size+' 个站点　'+(role==='summary'?'仅站点汇总':'含逐日明细'),r?.type==='ok'?btn(icon('file')+'打印简报','print'):'')+guide()+question()+
+ `<div id="result" aria-live="polite">${r.type==='ok'?`<div class="grid">${panel(r)}${review(r)}</div>`:promptPanel(r)}</div><p class="hint">“上周”指文件最新一期，“上期”指前一个有记录的自然周。仅比较有记录的日期。${BOOT.lock?'数据由本机服务按固定角色提供。':'角色切换用于模拟工作流程，不提供真实访问隔离。'}</p>`
+}
+function book(){return top('业务知识库','七条模拟制度，检索结果可追溯到规则编号。')+`<div class="stack"><input class="field" id="search" aria-label="检索制度" placeholder="搜索关键词，如“环比”“权限”“零发货”"><div id="cards" class="knowledge">${cards(kb)}</div></div>`}
+function cards(data){return data.map(k=>`<div class="panel"><span class="pill">${k.id}</span><h2>${k.title}</h2><p class="desc">${k.text}</p></div>`).join('')||'<p>未找到相符制度。</p>'}
+function dataPage(){
+ const allow=role==='hq'&&!BOOT.lock;
+ return top('数据管理',rangeInfo(),allow?btn('下载示例 CSV','template'):'')+`<div class="wide stack"><div class="panel stack"><div class="between"><h2>${source}</h2><span class="pill">${visible().length} 条${role==='summary'?'汇总':'明细'}</span></div>
+ ${allow?`<p class="desc">导入本地 CSV 或 Excel 文件，即时替换当前数据。只读取四列纯数值模板，日期用 YYYY-MM-DD 文本。文件不上传，刷新后恢复示例。</p>
+ <div class="flex"><input type="file" id="file" accept=".csv,.xlsx" hidden>${btn('选择 CSV / XLSX','file','primary')}${btn('恢复模拟数据','reset')}</div><div class="small" id="fileMsg" role="status">最多 2000 行、2 MB。请使用授权脱敏数据。仅复核意见和采纳记录会保存到本机浏览器。</div>`:'<p class="desc">当前为固定数据范围。导入仅在单文件版“总部主管”视角开放。</p>'}</div>
+ <div class="panel"><h2>数据预览</h2><p class="hint">显示前 40 行。${role==='summary'?'按站点和周汇总，仅显示周起始日与整期合计。':'一站一日一条记录，确认无发货请填两个 0。'}</p><div class="scroll"><table><thead><tr><th>站点</th><th>${role==='summary'?'周起始日':'日期'}</th><th>发货件数</th><th>错发件数</th></tr></thead><tbody>${visible().slice(0,40).map(r=>`<tr><td>${esc(r.site)}</td><td>${r.d||r.w}</td><td>${r.n}</td><td>${r.e}</td></tr>`).join('')}</tbody></table></div></div></div>`
+}
+function download(name,raw,type){const a=document.createElement('a');const url=URL.createObjectURL(new Blob([raw],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+
+const reasons={evidence:'证据不足',ranking:'排名错误',goal:'目标不清',wording:'表述歧义',other:'其他原因'};
+const bases={volume:'优先覆盖更多已发生的错件',risk:'优先核查错发比例偏高的环节',capacity:'受当班人力与时限约束'};
+const choose=(id,list,value,placeholder)=>`<select id="${id}">${Object.entries({'':placeholder,...list}).map(([v,l])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const line=(label,val)=>val?`<div class="vline"><small>${esc(label)}</small>${esc(val)}</div>`:'';
+const leaders=(r,g)=>g==='rate'?r.dr:g==='count'?r.dc:[];
+const evidence=x=>x.name+' '+x.e+'/'+x.n+'（'+E.fmt(x,'rate')+'）';
+const combined=ls=>ls.map(v=>v.name).join('、');
+function newBrief(){
+ const list=[...new Set(visible().map(x=>x.site))];
+ const site=list.includes(ctx.site)?ctx.site:list[0],last=!!ctx.last;
+ const date=answer?.byDay&&answer?.top?.length===1?answer.top[0].name:'周三';
+ return fresh({site,last,question:answer.type==='ok'?analysisTask.question:'',raw:(last?'上期':'本期')+site+'按'+E.title(answer?.byDay?answer.m:'rate')+'优先核查'+date+'。'})
+}
+function active(){
+ if(screen!=='review')return answer;
+ const t=briefTask;
+ return E.run({rows:visible(),kb,role,q:t.site+'错发率',plan:{kind:'data',site:t.site,m:'rate',last:t.last}})
+}
+function inspect(r,t){
+ const text=t.raw.trim().replace(/\s/g,'').replace(/星期/gu,'周'),s=r.site;
+ const days=text.match(/周[一二三四五六日]/g)||[];
+ const hold=msg=>({stop:true,msg});
+ const old=/上期|上上周|前一期|前一周/.test(text),now=/本期|最新|当前期/.test(text)||/上周/.test(text.replace(/上上周/g,''));
+ if(!text)return hold('请填写原稿。');
+ if(old&&!r.last||now&&r.last||old&&now)return hold('原稿所指周期与复核范围不一致。请选择正确的周期后重新核查。');
+ if(/月|号|[0-9]{1,4}[-/.][0-9]|这周|本周|昨日|今天|今日|明天|下期|上两期|前两期|去年|历次/.test(text))return hold('无法确定原稿周期。请核对日期，改用“本期”或“上期”和星期。');
+ if(/不|未|别|勿|避免|取消|无需|无须|禁止|放弃|暂缓|否|并非|排除|拒绝|严禁|[?？]|改为|改成|或|但|然而|反而|除非|如果|假如|也许|可能|再查|另外|暂时|停止|同时|跳过|反对|撤销|除外|质疑|待定|并列|仅供/.test(text))
+    return hold('有否定、条件或歧义，请人工确认并改写为一条明确的正向建议，原句不会自动通过。');
+ if(E.backlog(text))return hold('缺少处理状态，不能核查积压。请先确认目标。');
+ if(/错发率最低|最低|最少|不宜|难以|拒查|放到最后|排在最后|先不|相反|无需|暂停|忽略|相较|建议.+建议/.test(text))return hold('无法判断正向的首查目标，请人工确认。');
+ if(!text.includes(s)||names().some(n=>n!==s&&text.includes(n))||days.length!==1)return hold('请写出所选站点和唯一一个首查日。');
+ const rate=/错发率|比例|风险|出错率/.test(text),count=/件数|错发量|更多错件|发生量/.test(text);
+ if(rate===count)return hold('请明确一种选日依据，写明按错发率或错发件数核查。');
+ if(!/优先|先查|先排查|先看|先复盘|首查|先核查|先处理|最高|最多/.test(text))return hold('请确认原稿是否主张优先核查该日。');
+ const f=r.part.find(x=>x.name===days[0]);
+ if(!f||!f.n)return hold(!f?'当天没有记录，请补录后核查。':'当天没有发货，不能用作首查依据。');
+ const m=rate?'rate':'count',ls=leaders(r,m),match=ls.includes(f);
+ if(!ls.length)return hold('本期没有错发，无须设首查日。');
+ const tied=ls.length>1;
+ const msg=match?(tied?f.name+'属于并列首位，并列日期为'+combined(ls)+'。':'建议日期与给定目标一致。'):('建议日期与指标排名不符。按'+E.title(m)+'应优先核查'+combined(ls)+'。');
+ return {stop:false,msg,m,f,match,tied,ls};
+}
+function verdictFor(r,t){
+ const brief=screen==='review',a=brief&&t.verified?inspect(r,t):null;
+ const valid=!!(r.part.length&&r.check&&!r.p.explicit&&r.top.length&&!(!r.byDay&&r.eq)&&(!brief||a&&!a.stop));
+ const all=leaders(r,t.goal),tie=all.length>1,one=tie&&all.find(x=>x.name===t.single);
+ const ls=one?[one]:all,goal=t.goal,dayNames=combined(ls);
+ const start=brief?a?.m:r.m;
+ const switchGoal=!!(start&&goal&&start!==goal);
+ const originalOk=brief&&valid&&!t.flagged&&a.match&&!switchGoal&&(!tie||one===a.f)&&goal===a.m;
+ const details=[];
+ if(t.flagged)details.push('原句需要人工澄清，已按重写后的建议复核');
+ if(switchGoal)details.push('标准由'+E.title(start)+'改为'+E.title(goal));
+ if(brief&&a?.f&&dayNames&&dayNames!==a.f.name)details.push('首查日由'+a.f.name+'改为'+dayNames);
+ if(tie)details.push(one?'从并列首位中单选':'采纳全部并列日期');
+ if(t.reframed)details.push('已确认只看错发发生量，积压仍未知');
+ const label=brief?originalOk?'采纳原稿':'采纳修订稿':'采纳建议';
+ const note=valid&&goal&&dayNames?(r.last?'上期':'本期')+r.site+'按'+E.title(goal)+(ls.length>1?'并列核查':'优先核查')+dayNames+'。':'';
+ const proposal=originalOk?t.raw.trim():note;
+ const w=brief?[a?.f,...ls]:ls;
+ const ev=[...new Set(w.filter(Boolean))].map(evidence).join('，');
+ const station=E.total(r.part);
+ const stationMetric=brief||r.byDay||r.p.site?'':r.m;
+ const stationBasis=(stationMetric?'按'+E.title(r.m)+'选站':'指定站点')+' · '+evidence({...station,name:r.site,digits:r.byDay?2:r.focus.digits});
+ const dayBasis=goal&&dayNames?'按'+E.title(goal)+' · '+(brief&&a?.f&&a.f.name!==dayNames?dayNames+' · ':'')+ev:'目标待确认';
+ return {valid,a,all,tie,one,goal,switchGoal,originalOk,details:details.join('。'),dayNames,label,proposal,stationMetric,stationBasis,dayBasis,ev,start};
+}
+
+
+function brief(){
+ if(role==='summary')return top('简报复核','仅授权站点汇总')+promptPanel({type:'deny',msg:'当前权限无法核对具体日期，请交由有明细权限的主管复核。',refs:kb.filter(k=>k.id==='K05')});
+ if(!briefTask)briefTask=newBrief();
+ const t=briefTask,r=active(),fix=t.locked||t.previous;
+ const sites=[...new Set(visible().map(r=>r.site))];
+ const options=[...new Set(visible().map(r=>r.w))].sort().reverse().slice(0,2).map((w,i)=>{
+  const ds=visible().filter(x=>x.w===w).map(x=>x.d).sort();
+  return `<option value="${i}" ${i===+t.last?'selected':''}>${i?'上期':'本期'} · ${ds[0]} 至 ${ds.at(-1).slice(5)}</option>`
+ });
+ const a=r.type==='ok'&&t.verified?inspect(r,t):null;
+ const controls=`<div class="labelrow"><label>复核站点<select id="briefSite" ${fix?'disabled':''}>${sites.map(s=>`<option ${s===t.site?'selected':''}>${esc(s)}</option>`).join('')}</select></label><label>数据周期<select id="period" ${fix?'disabled':''}>${options.join('')}</select></label></div>`;
+ return top('简报复核','先确定站点与周期。只核对首查日期和标准，数字、责任与因果仍需人工核验。',btn('复核新原稿','newBrief'))+
+ `<div class="grid duo"><section class="panel stack"><h2>待审简报</h2>${t.previous?line("上次处理 · V"+t.previous.version,t.previous.suggestion):""}${controls}
+ ${t.flagged?line('待澄清的原句 · 保留供核对',t.flagged):''}
+ <textarea id="original" maxlength="250" rows="3" aria-label="原建议" placeholder="例如，本期甲站按错发率优先核查周一。" ${fix?'readonly':''}>${esc(t.raw)}</textarea>
+ ${fix?'':`<div class="between">${btn('核查这条建议','audit','primary')}<small>一站、一天、一种标准</small></div>`}
+ <div id="audit" aria-live="polite">${a?`<div class="callout ${a.stop||!a.match||a.tied?'warm':''}" style="margin:0"><b>核查结果</b><br>${esc(a.msg)}${a.f?`<br>${esc([...new Set([a.f,...a.ls])].map(evidence).join('，'))}`:''}</div>`:'请核对原稿和周期后再点击核查。'}</div>
+ <details><summary>查看核查规则</summary>${refs(kb.filter(k=>['K04','K06','K07'].includes(k.id)))}</details>
+ </section><div id="reviewPane">${r.type==='ok'?review(r):promptPanel(r)}</div></div>`
+}
+function review(r){
+ const t=task(),b=screen==='review',v=verdictFor(r,t),a=v.a,o=t.locked;
+ let tip=!r.part.length?'当前仅可查看站点汇总，请由主管复核逐日明细。':!r.check?'汇总与明细不符，暂停复核。':r.p.explicit?'仅查看单日记录。要指定首查日，请先查看全期排名。':!r.top.length?'没有错发记录，无需指定首查日。':r.eq&&!r.byDay?'站点首位并列，请先指定一个站点复核。':b&&!t.verified?'原稿待核查。确认周期与目标后再提交。':a?.stop?a.msg:r.clash&&!t.goal?'按错发率查'+combined(r.dr)+'，按错发件数查'+combined(r.dc)+'。请确认选日依据。':v.tie?'并列首位为'+combined(v.all)+'，可一并复核。':b?'请对照原稿与下方证据。':r.clash?'按比例与按件数会选出不同日期。':'两种标准指向相同日期。';
+ const status=o?o.decision:t.previous?'重新复核':b&&!t.verified?'待核查':!v.valid?'查看依据':!t.goal?'需确认目标':'待复核';
+ const scope=r.part.length?`<div class="when">${esc(r.site)}　${r.last?'上期':'本期'} · ${period(r)}</div>`:'';
+ const act=v.valid&&v.proposal;
+ const why=v.switchGoal?`<label>变更标准的理由 · 必填（也可写在复核意见）${choose('basis',{[t.goal==='count'?'volume':'risk']:bases[t.goal==='count'?'volume':'risk'],capacity:bases.capacity},t.basis,'选择理由或自行填写意见')}</label>`:'';
+ const one=v.valid&&v.tie?`<label>并列处理${choose('single',Object.fromEntries(v.all.map(d=>[d.name,'只查'+d.name])),t.single,'同时核查全部并列日期')}</label>${v.one?`<label>单选的第二项依据 · 必填<input id="oneWhy" maxlength="160" value="${esc(t.whyOne)}" placeholder="如当班人力或时效要求"></label>`:''}`:'';
+ const proposal=v.valid?`<div class="between"><h3>选日依据</h3>${togg(t.goal,'dayGoal')}</div>
+ <div class="callout" id="proposal"><b>${!act?'请先确认依据':b?v.originalOk?'原稿可采纳':'修订稿':'行动建议'}</b><br>${esc(v.proposal||'选择依据后生成建议。')}${v.details?'<br>'+esc(v.details):''}${act?'<div class="evidence">'+esc(v.ev)+'</div>':''}</div>`:'';
+ const entry=v.valid||b&&t.verified&&t.raw.trim()?`<div class="entry"><div class="noprint">${proposal}</div>${why}${one}
+ <label>复核意见<textarea id="comment" maxlength="240" rows="2" placeholder="退回时请写明要补充或修改的内容" aria-label="复核意见">${esc(t.note)}</textarea></label>
+ <label>退回原因 · 仅退回时必选${choose('reasonCode',reasons,t.reason,'选择原因')}</label>
+ <div class="actions">${btn('退回补充','reject')}${v.valid?`<button type="button" class="primary" data-a="approve" ${act?'':'disabled'}>${act?v.label:'采纳建议'}</button>`:''}</div></div>`:'';
+ const final=o?`<div class="stamped"><b>${esc(o.decision)} · V${o.version}</b><p class="wrap">${esc(o.suggestion)}</p>${line('复核依据',o.dayBasis)}${line('说明',o.changeReason||o.note)}</div><div class="actions noprint" style="margin-top:14px">${btn('重新复核','redo')}${btn('查看记录','nav','primary','history')}</div>`:'';
+ return `<section class="panel"><div class="between"><h2 class="sectionhead">${icon('review')}${b?'复核结论':'行动建议复核'}</h2><span class="pill ${o?.status==='已退回'||!t.goal?'warn':'ok'}">${esc(status)}</span></div>${scope}
+ ${o?final:`<div class="callout ${!v.valid||!t.goal?'warm':''}">${esc(tip)}</div>`}
+ ${r.part.length?table(r.part,t.goal,r.p.explicit?[r.p.explicit]:v.one?[v.one.name]:v.all.map(x=>x.name))+`<div class="hint">${r.check?'汇总与明细一致':'数据不一致，暂停采纳'}${r.part.some(t=>!t.n)?'　— 表示当日无发货':''}</div>`:''}
+ ${o?'':entry}${!o&&act?`<div class="printOnly">${esc(v.proposal)}　${esc(v.details)}</div>`:''}
+ <p class="hint">仅用于定位核查对象，不能据此认定责任或根因。</p></section>`
+}
+
+
+function historyPage(){
+ return top('复核记录','按当前角色保存最近 100 条记录。候选题只保留题型、原因码和次数，仍需人工复审。',ledger.length?btn('导出候选题','candidate','primary')+btn('原始记录','export')+btn('清除记录','clear'):'')+
+ `<div class="wide stack">${ledger.map(l=>`<section class="panel stack record ${l.current?'':'past'}">
+ <div class="between"><span class="pill ${l.status==='已退回'?'warn':'ok'}">${esc(l.decision)} · V${esc(l.version)} · ${l.current?'当前有效':'已被替代'}</span><small>${esc(l.time)}　${esc(l.role)}</small></div>
+ <h3>${esc(l.site)}　${esc(l.window)}</h3>
+ <div class="callout wrap"><b>${l.status==='已退回'?'处理意见':'生效结论'}</b>　${esc(l.suggestion)}</div>
+ <div class="story">${line(l.sourceKind==='review'?'原稿':'用户原问',l.original)}${line(l.sourceKind==='review'?'修订稿':'分析条件',l.revised||l.conditions)}${line('人工改写',l.clarified)}${line('站点依据',l.stationBasis)}${line('选日依据',l.dayBasis)}${line('变更项',l.changes)}${line('变更原因',l.changeReason)}${line('单选依据',l.singleReason)}${line('退回原因',reasons[l.reasonCode])}${line('复核意见',l.note)}${line('核查结果',l.checkText)}${l.sourceKind==='review'?line('关联提问',l.initialQuestion):''}</div>
+ <small>任务 ${esc(l.taskId)} · ${l.previousId?'关联 V'+esc(l.version-1):'初次复核'} · ${esc(l.source)} · ${esc(l.mode)}</small>${l.current&&l.resume&&l.source===source&&source==='模拟数据'?'<div>'+btn('重新复核','resume','',l.id)+'</div>':''}</section>`).join('')||`<section class="panel"><h2>暂无复核记录</h2><p class="desc">确认建议或填写退回意见后，记录会显示在这里。</p>${btn('打开简报复核','nav','primary','review')}</section>`}</div>`
+}
+function draw(){
+ nav();$('content').innerHTML=({home,review:brief,book,data:dataPage,history:historyPage}[screen])()
+}
+function refreshPane(){
+ const r=active();
+ if(!r||r.type!=='ok')return;
+ if(screen==='review')$('reviewPane').innerHTML=review(r);
+ else $('result').querySelector('.grid').lastElementChild.outerHTML=review(r)
+}
+function feedback(approved){
+ const t=task(),b=screen==='review',r=active();
+ if(!t||t.locked||!r||r.type!=='ok'||role==='summary'||!r.part.length)return;
+ if(b&&(!t.verified||t.raw!==$('original').value||t.site!==$('briefSite').value||t.last!==!!+$('period').value||t.window!==period(r)||!t.raw.trim()))return toast('原稿或范围变化，请重新核查。');
+ const v=verdictFor(r,t),note=t.note.trim();
+ if(!approved&&!note){$('comment')?.focus();return toast('请填写具体退回意见。')}
+ if(!approved&&!reasons[t.reason]){$('reasonCode')?.focus();return toast('请选择退回原因。')}
+ if(approved&&(!v.valid||!v.proposal||!v.goal))return toast('先核对范围和依据。');
+ const why=v.switchGoal?(bases[t.basis]||note):'';
+ if(approved&&v.switchGoal&&!why){$('basis')?.focus();return toast('请说明变更标准的理由。')}
+ if(approved&&v.one&&!t.whyOne.trim()){$('oneWhy')?.focus();return toast('请补充只查一天的第二项依据。')}
+ const prev=t.previous;
+ if(prev&&!ledger.some(x=>x.id===prev.id&&x.current))return toast('上一个版本已失效，请新建复核。');
+ const taskId=prev?.taskId||Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(-4);
+ const version=(prev?.version||0)+1,id=taskId+'-'+version;
+ const event={id,taskId,version,current:true,previousId:prev?.id||null,time:new Date().toLocaleString('zh-CN',{hour12:false}),
+  source,role:roleName(),sourceKind:b?'review':'analysis',mode:!b&&viaModel?'模型选工具':'本地规则',
+  original:b?(t.flagged||t.raw.trim()):t.question,clarified:t.flagged?t.raw.trim():'',resume:b&&v.valid&&source==='模拟数据',last:!!r.last,initialQuestion:t.question||'',conditions:b?'':query,
+  decision:approved?v.label:'退回补充',status:approved?'已采纳':'已退回',suggestion:approved?v.proposal:'退回 · '+reasons[t.reason]+'。'+note,
+  revised:b&&!v.originalOk?v.proposal:'',changes:v.details,checkText:v.a?.msg||'',site:r.site,window:period(r),
+  stationMetric:v.stationMetric,stationBasis:v.stationBasis,dayBasis:v.dayBasis,originalMetric:v.start||null,metric:v.goal||null,selectedDays:v.dayNames,
+  changeReason:why,singleReason:v.one?t.whyOne.trim():'',note,reasonCode:approved?null:t.reason,reviewRequired:true};
+ if(prev){for(const l of ledger)if(l.taskId===taskId)l.current=false}
+ ledger.unshift(event);ledger=ledger.slice(0,100);t.locked=event;
+ const saved=persist();draw();toast(event.decision+(saved?'，已记录。':'，仅本次会话有效。'))
+}
+function init(){
+ ctx={};trail=[];viaModel=false;revision++;
+ query=role.startsWith('site:')?role.slice(5)+'哪天错发率最高？':'哪个站错发率最高？';
+ setAnswer(E.run({rows:visible(),kb,role,q:query}));restore();draw()
+}
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='ask')run($('q').value)});
+document.addEventListener('input',e=>{
+ const f=e.target,t=task();
+ if(f.id==='search')$('cards').innerHTML=cards(f.value.trim()?E.retrieve(f.value,kb):kb);
+ if(!t||t.locked)return;
+ if(f.id==='comment')t.note=f.value;
+ if(f.id==='oneWhy')t.whyOne=f.value;
+ if(f.id==='original'&&!t.previous){
+   briefTask=fresh({site:t.site,last:t.last,question:t.question,raw:f.value,flagged:t.flagged||(t.verified&&inspect(active(),t).stop?t.raw:'')});
+   $('audit').textContent='原稿已修改，等待重新核查。';refreshPane()
+ }
+});
+document.addEventListener('change',async e=>{
+ if(busy){nav();return}
+ const t=e.target,k=task();
+ if(t.id==='role'){role=t.value;init()}
+ if(k&&!k.locked){
+  if(t.id==='reasonCode')k.reason=t.value;
+  if(t.id==='basis')k.basis=t.value;
+  if(t.id==='single'){k.single=t.value;k.whyOne='';refreshPane()}
+  if(['briefSite','period'].includes(t.id)&&!k.previous){
+   briefTask=fresh({site:$('briefSite').value,last:!!+$('period').value,raw:k.raw,flagged:k.flagged,question:''});draw()
+  }
+ }
+
+ if(t.id==='file'&&t.files[0]){
+  try{const file=t.files[0];if(file.size>2097152)throw Error('文件大于 2 MB。');
+   const arr=/\.xlsx$/i.test(file.name)?await readWorkbook(await file.arrayBuffer()):E.parseCSV(await file.text());
+   const data=E.validate(arr);if(!t.isConnected||role!=='hq'||BOOT.lock)return;rows=data;source='本地导入';screen='home';init();toast('已校验并载入 '+rows.length+' 行。')
+  }catch(err){if($('fileMsg')){$('fileMsg').className='tagline error';$('fileMsg').textContent='未覆盖原数据。'+err.message}t.value=''}
+ }
+});
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||busy||b.disabled)return;
+ const a=b.dataset.a,v=b.dataset.val,t=task();
+ if(a==='walk'&&role==='hq'&&source==='模拟数据'){
+   run('上期甲站哪天错发率最高？',true);screen='review';draw();scrollTo(0,0);return;
+ }
+ if(a==='nav'){screen=v;draw();scrollTo(0,0)}
+ if(a==='resume'){
+  const l=ledger.find(x=>x.id===v&&x.current&&x.resume);
+  if(!l||role==='summary'||source!=='模拟数据'||l.source!==source||!visible().some(row=>row.site===l.site))return toast('无法恢复原始范围。');
+  const prior=briefTask,oldScreen=screen;
+  screen='review';briefTask=fresh({site:l.site,last:!!l.last,previous:l,raw:l.clarified||l.original,flagged:l.clarified?l.original:'',question:l.initialQuestion,goal:l.metric,verified:true,window:l.window});
+  const r=active();
+  if(r.type!=='ok'||period(r)!==l.window||inspect(r,briefTask).stop||verdictFor(r,briefTask).stationBasis!==l.stationBasis){
+    screen=oldScreen;briefTask=prior;return toast('证据已变化，请从原稿新建复核。');
+  }
+  draw();scrollTo(0,0)
+ }
+ if(a==='newBrief'){briefTask=newBrief();briefTask.raw='';briefTask.question='';draw();$('original')?.focus()}
+ if(a==='ask')run(v);
+ if(a==='occurrence'){
+  const original=analysisTask.question;
+  const site=answer.p?.site||(role.startsWith('site:')?role.slice(5):'');
+  query='本期'+(site||'各站')+'错发件数';
+  trail=[];viaModel=false;
+  setAnswer(E.run({rows:visible(),kb,role,q:query,prev:{}}),original);analysisTask.reframed=true;draw()
+ }
+ if(['metric','choose','whole'].includes(a)){
+  const r=answer,original=analysisTask.question,flag=analysisTask.reframed;
+  const m=a==='whole'?r.m:v;
+  if(a==='metric'&&r.m===m)return;
+  const plan={...r.p,m,day:!!r.p.day,explicit:a==='whole'?undefined:r.p.explicit};
+  const site=plan.site||(role.startsWith('site:')?role.slice(5):'');
+  query=(plan.last?'上期':'本期')+(site||'各站')+(plan.explicit||(plan.day?'哪天':''))+E.title(m)+(plan.change?'环比变化':'');
+  trail=[];viaModel=false;
+  setAnswer(E.run({rows:visible(),kb,role,q:query,plan}),original);analysisTask.reframed=flag;draw()
+ }
+ if(a==='dayGoal'&&t&&!t.locked&&v!==t.goal){
+  t.goal=v;t.basis='';t.single='';t.whyOne='';refreshPane()
+ }
+ if(a==='audit'&&t&&!t.locked&&!t.previous){
+  const r=active();if(r.type!=='ok')return;
+  t.raw=$('original').value;t.verified=true;t.window=period(r);
+  const audit=inspect(r,t);t.goal=audit.m||'';t.single='';t.basis='';t.whyOne='';draw()
+ }
+ if(a==='approve'||a==='reject')feedback(a==='approve');
+ if(a==='redo'&&t?.locked){
+  t.previous=t.locked;t.locked=null;t.reason='';t.note='';t.basis='';t.single='';t.whyOne='';draw()
+ }
+
+ if(a==='print')window.print();
+ if(a==='file')$('file').click();
+ if(a==='reset'){rows=seed;source='模拟数据';init();toast('已恢复模拟数据。')}
+ if(a==='template')download('仓配数据模板.csv','\uFEFF站点,日期,发货件数,错发件数\r\n'+seed.map(r=>[r.site,r.d,r.n,r.e].join(',')).join('\r\n'),'text/csv');
+ if(a==='candidate'){const tasks=E.candidates(ledger);download('候选题_待人工复审.json',JSON.stringify(tasks,null,2),'application/json');toast('仅导出脱敏题型、原因码和次数，不含原文、日期或意见。')}
+ if(a==='export'&&confirm('原始记录含站点、原稿和复核意见，仅供本机复盘。继续导出？'))download('复核记录.json',JSON.stringify(ledger,null,2),'application/json');
+ if(a==='clear'&&confirm('清除本浏览器中当前角色的全部复核记录？')){ledger=[];persist();init()}
+});
+init();
+})();
+</script>
+</body></html>
