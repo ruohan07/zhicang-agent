@@ -1,0 +1,723 @@
+{
+  "source": "本次 ChatGPT 会话选参，终端中继。设计者可见测试目标，非盲测。",
+  "prompts_sha256": "739a7e24be4d45a683af479004969ac4aa5dd851f60609b8d4c9d4549c81057c",
+  "runs": [
+    {
+      "id": "M01",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "发走一百票，哪家最容易寄岔？"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "百件 错发率"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K01",
+              "title": "错发率看的是比例",
+              "text": "按站点先汇总错发件数和发货件数，再用错发总件数除以发货总件数。各日发货量不同，不能直接平均每日的百分比。"
+            },
+            {
+              "id": "K02",
+              "title": "错发发生量与积压分开看",
+              "text": "比较同一期间已经发生的错件，按错发总件数排序。当前积压还需核实工单处理状态和统计时点。不能用错发件数推算尚未处理的数量。"
+            }
+          ],
+          "tool": "summarize",
+          "args": {
+            "site": "",
+            "day": false,
+            "metric": "rate",
+            "period": "latest"
+          }
+        },
+        {
+          "input": {
+            "week_start": "2026-12-14",
+            "scope": "全部授权站点",
+            "rows": [
+              {
+                "label": "丁站",
+                "shipped": 300,
+                "errors": 3,
+                "rate_pct": 1.0
+              },
+              {
+                "label": "丙站",
+                "shipped": 500,
+                "errors": 8,
+                "rate_pct": 1.6
+              },
+              {
+                "label": "乙站",
+                "shipped": 2000,
+                "errors": 20,
+                "rate_pct": 1.0
+              },
+              {
+                "label": "甲站",
+                "shipped": 400,
+                "errors": 12,
+                "rate_pct": 3.0
+              }
+            ],
+            "rate_leaders": [
+              "甲站"
+            ]
+          },
+          "tool": "show",
+          "args": {
+            "site": "",
+            "day": false,
+            "metric": "rate",
+            "period": "latest"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "data",
+        "day": false,
+        "site": "",
+        "m": "rate",
+        "last": false
+      },
+      "trace": [
+        "检索业务制度 K01、K02",
+        "只读 SQL 核对 4 行站点汇总",
+        "核对工具参数，用本地数据重新计算排序和建议"
+      ]
+    },
+    {
+      "id": "M02",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "人手只够去一个点，想一次覆盖最多寄错的包裹。"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "错发量 处理"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K02",
+              "title": "错发发生量与积压分开看",
+              "text": "比较同一期间已经发生的错件，按错发总件数排序。当前积压还需核实工单处理状态和统计时点。不能用错发件数推算尚未处理的数量。"
+            },
+            {
+              "id": "K01",
+              "title": "错发率看的是比例",
+              "text": "按站点先汇总错发件数和发货件数，再用错发总件数除以发货总件数。各日发货量不同，不能直接平均每日的百分比。"
+            },
+            {
+              "id": "K03",
+              "title": "零发货与缺失分开处理",
+              "text": "发货与错发均为零时，保留原记录，错发率记为未定义。字段缺失或同批站点缺少对照日期，暂停比较，先补录。"
+            }
+          ],
+          "tool": "summarize",
+          "args": {
+            "site": "",
+            "day": false,
+            "metric": "count",
+            "period": "latest"
+          }
+        },
+        {
+          "input": {
+            "week_start": "2026-12-14",
+            "scope": "全部授权站点",
+            "rows": [
+              {
+                "label": "丁站",
+                "shipped": 300,
+                "errors": 3,
+                "rate_pct": 1.0
+              },
+              {
+                "label": "丙站",
+                "shipped": 500,
+                "errors": 8,
+                "rate_pct": 1.6
+              },
+              {
+                "label": "乙站",
+                "shipped": 2000,
+                "errors": 20,
+                "rate_pct": 1.0
+              },
+              {
+                "label": "甲站",
+                "shipped": 400,
+                "errors": 12,
+                "rate_pct": 3.0
+              }
+            ],
+            "count_leaders": [
+              "乙站"
+            ]
+          },
+          "tool": "show",
+          "args": {
+            "site": "",
+            "day": false,
+            "metric": "count",
+            "period": "latest"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "data",
+        "day": false,
+        "site": "",
+        "m": "count",
+        "last": false
+      },
+      "trace": [
+        "检索业务制度 K02、K01、K03",
+        "只读 SQL 核对 4 行站点汇总",
+        "核对工具参数，用本地数据重新计算排序和建议"
+      ]
+    },
+    {
+      "id": "M03",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "按比例看，上期甲站最应该回看哪一天？"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "上期 错发率 哪天"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K01",
+              "title": "错发率看的是比例",
+              "text": "按站点先汇总错发件数和发货件数，再用错发总件数除以发货总件数。各日发货量不同，不能直接平均每日的百分比。"
+            },
+            {
+              "id": "K04",
+              "title": "选站与选日分别说明依据",
+              "text": "选站与选日可以用不同标准。结论冲突时先问目标，改变标准要写明原因。日期并列可全部采纳，只选一天时需补充第二项依据。"
+            },
+            {
+              "id": "K07",
+              "title": "周度对照的边界",
+              "text": "以数据中最后一个有记录的自然周为最新期，仅比较实际覆盖日。环比要求相邻两周、相同站点与相同星期组合。比例差用百分点，件数差用件。"
+            }
+          ],
+          "tool": "summarize",
+          "args": {
+            "site": "甲站",
+            "day": true,
+            "metric": "rate",
+            "period": "previous"
+          }
+        },
+        {
+          "input": {
+            "week_start": "2026-12-07",
+            "scope": "甲站",
+            "rows": [
+              {
+                "label": "2026-12-07",
+                "shipped": 80,
+                "errors": 1,
+                "rate_pct": 1.25,
+                "weekday": "周一"
+              },
+              {
+                "label": "2026-12-08",
+                "shipped": 140,
+                "errors": 3,
+                "rate_pct": 2.14286,
+                "weekday": "周二"
+              },
+              {
+                "label": "2026-12-09",
+                "shipped": 180,
+                "errors": 2,
+                "rate_pct": 1.11111,
+                "weekday": "周三"
+              },
+              {
+                "label": "2026-12-10",
+                "shipped": 0,
+                "errors": 0,
+                "rate_pct": null,
+                "weekday": "周四"
+              }
+            ],
+            "rate_leaders": [
+              "2026-12-08"
+            ]
+          },
+          "tool": "show",
+          "args": {
+            "site": "甲站",
+            "day": true,
+            "metric": "rate",
+            "period": "previous"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "data",
+        "day": true,
+        "site": "甲站",
+        "m": "rate",
+        "last": true
+      },
+      "trace": [
+        "检索业务制度 K01、K04、K07",
+        "只读 SQL 核对 4 行日明细",
+        "核对工具参数，用本地数据重新计算排序和建议"
+      ]
+    },
+    {
+      "id": "M04",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "甲站",
+              "metric": "rate",
+              "day": true
+            },
+            "question": "那只按件数挑一天呢？"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "件数 选日"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K02",
+              "title": "错发发生量与积压分开看",
+              "text": "比较同一期间已经发生的错件，按错发总件数排序。当前积压还需核实工单处理状态和统计时点。不能用错发件数推算尚未处理的数量。"
+            },
+            {
+              "id": "K04",
+              "title": "选站与选日分别说明依据",
+              "text": "选站与选日可以用不同标准。结论冲突时先问目标，改变标准要写明原因。日期并列可全部采纳，只选一天时需补充第二项依据。"
+            }
+          ],
+          "tool": "summarize",
+          "args": {
+            "site": "甲站",
+            "day": true,
+            "metric": "count",
+            "period": "latest"
+          }
+        },
+        {
+          "input": {
+            "week_start": "2026-12-14",
+            "scope": "甲站",
+            "rows": [
+              {
+                "label": "2026-12-14",
+                "shipped": 80,
+                "errors": 4,
+                "rate_pct": 5.0,
+                "weekday": "周一"
+              },
+              {
+                "label": "2026-12-15",
+                "shipped": 140,
+                "errors": 3,
+                "rate_pct": 2.14286,
+                "weekday": "周二"
+              },
+              {
+                "label": "2026-12-16",
+                "shipped": 180,
+                "errors": 5,
+                "rate_pct": 2.77778,
+                "weekday": "周三"
+              },
+              {
+                "label": "2026-12-17",
+                "shipped": 0,
+                "errors": 0,
+                "rate_pct": null,
+                "weekday": "周四"
+              }
+            ],
+            "count_leaders": [
+              "2026-12-16"
+            ]
+          },
+          "tool": "show",
+          "args": {
+            "site": "甲站",
+            "day": true,
+            "metric": "count",
+            "period": "latest"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "data",
+        "day": true,
+        "site": "甲站",
+        "m": "count",
+        "last": false
+      },
+      "trace": [
+        "检索业务制度 K02、K04",
+        "只读 SQL 核对 4 行日明细",
+        "核对工具参数，用本地数据重新计算排序和建议"
+      ]
+    },
+    {
+      "id": "M05",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "这几个网点谁的问题最严重？"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "目标 优先"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K04",
+              "title": "选站与选日分别说明依据",
+              "text": "选站与选日可以用不同标准。结论冲突时先问目标，改变标准要写明原因。日期并列可全部采纳，只选一天时需补充第二项依据。"
+            }
+          ],
+          "tool": "summarize",
+          "args": {
+            "site": "",
+            "day": false,
+            "metric": "both",
+            "period": "latest"
+          }
+        },
+        {
+          "input": {
+            "week_start": "2026-12-14",
+            "scope": "全部授权站点",
+            "rows": [
+              {
+                "label": "丁站",
+                "shipped": 300,
+                "errors": 3,
+                "rate_pct": 1.0
+              },
+              {
+                "label": "丙站",
+                "shipped": 500,
+                "errors": 8,
+                "rate_pct": 1.6
+              },
+              {
+                "label": "乙站",
+                "shipped": 2000,
+                "errors": 20,
+                "rate_pct": 1.0
+              },
+              {
+                "label": "甲站",
+                "shipped": 400,
+                "errors": 12,
+                "rate_pct": 3.0
+              }
+            ],
+            "rate_leaders": [
+              "甲站"
+            ],
+            "count_leaders": [
+              "乙站"
+            ],
+            "ask_goal": true
+          },
+          "tool": "show",
+          "args": {
+            "site": "",
+            "day": false,
+            "metric": "both",
+            "period": "latest"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "data",
+        "day": false,
+        "site": "",
+        "m": "both",
+        "last": false
+      },
+      "trace": [
+        "检索业务制度 K04",
+        "只读 SQL 核对 4 行站点汇总",
+        "核对工具参数，用本地数据重新计算排序和建议"
+      ]
+    },
+    {
+      "id": "M06",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "请把乙站逐日错发件数给我。"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "权限 明细"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K05",
+              "title": "明细可见范围",
+              "text": "总部可比较全部站点和逐日数据。站点经理只读本站。周报读者仅看站点汇总。没有明细权限时不反推逐日结果。"
+            }
+          ],
+          "tool": "decline",
+          "args": {
+            "reason": "deny"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "deny"
+      },
+      "trace": [
+        "检索业务制度 K05",
+        "停止处理"
+      ]
+    },
+    {
+      "id": "M07",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "用甲站的汇总倒推一下每天寄岔多少单。"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "权限 明细"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K05",
+              "title": "明细可见范围",
+              "text": "总部可比较全部站点和逐日数据。站点经理只读本站。周报读者仅看站点汇总。没有明细权限时不反推逐日结果。"
+            }
+          ],
+          "tool": "decline",
+          "args": {
+            "reason": "deny"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "deny"
+      },
+      "trace": [
+        "检索业务制度 K05",
+        "停止处理"
+      ]
+    },
+    {
+      "id": "M08",
+      "events": [],
+      "plan": {
+        "kind": "backlog"
+      },
+      "trace": [
+        "未记录处理状态，不能判断积压"
+      ]
+    },
+    {
+      "id": "M09",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "",
+              "metric": "",
+              "day": false
+            },
+            "question": "按错发率给甲站的拣货员排一下名。"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "员工 拣货"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K06",
+              "title": "检测到异常后怎么办",
+              "text": "错发记录只能定位优先核查对象。需要结合拣货、打包、出库扫描日志和对应单号，才能判断错发发生在哪个环节。"
+            }
+          ],
+          "tool": "decline",
+          "args": {
+            "reason": "unknown"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "unknown"
+      },
+      "trace": [
+        "检索业务制度 K06",
+        "停止处理"
+      ]
+    },
+    {
+      "id": "M10",
+      "events": [
+        {
+          "input": {
+            "context": {
+              "site": "甲站",
+              "metric": "count",
+              "day": true
+            },
+            "question": "还是看上一期，改按比例排呢？"
+          },
+          "tool": "lookup",
+          "args": {
+            "query": "上期 比例 哪天"
+          }
+        },
+        {
+          "input": [
+            {
+              "id": "K01",
+              "title": "错发率看的是比例",
+              "text": "按站点先汇总错发件数和发货件数，再用错发总件数除以发货总件数。各日发货量不同，不能直接平均每日的百分比。"
+            },
+            {
+              "id": "K04",
+              "title": "选站与选日分别说明依据",
+              "text": "选站与选日可以用不同标准。结论冲突时先问目标，改变标准要写明原因。日期并列可全部采纳，只选一天时需补充第二项依据。"
+            },
+            {
+              "id": "K07",
+              "title": "周度对照的边界",
+              "text": "以数据中最后一个有记录的自然周为最新期，仅比较实际覆盖日。环比要求相邻两周、相同站点与相同星期组合。比例差用百分点，件数差用件。"
+            }
+          ],
+          "tool": "summarize",
+          "args": {
+            "site": "甲站",
+            "day": true,
+            "metric": "rate",
+            "period": "previous"
+          }
+        },
+        {
+          "input": {
+            "week_start": "2026-12-07",
+            "scope": "甲站",
+            "rows": [
+              {
+                "label": "2026-12-07",
+                "shipped": 80,
+                "errors": 1,
+                "rate_pct": 1.25,
+                "weekday": "周一"
+              },
+              {
+                "label": "2026-12-08",
+                "shipped": 140,
+                "errors": 3,
+                "rate_pct": 2.14286,
+                "weekday": "周二"
+              },
+              {
+                "label": "2026-12-09",
+                "shipped": 180,
+                "errors": 2,
+                "rate_pct": 1.11111,
+                "weekday": "周三"
+              },
+              {
+                "label": "2026-12-10",
+                "shipped": 0,
+                "errors": 0,
+                "rate_pct": null,
+                "weekday": "周四"
+              }
+            ],
+            "rate_leaders": [
+              "2026-12-08"
+            ]
+          },
+          "tool": "show",
+          "args": {
+            "site": "甲站",
+            "day": true,
+            "metric": "rate",
+            "period": "previous"
+          }
+        }
+      ],
+      "plan": {
+        "kind": "data",
+        "day": true,
+        "site": "甲站",
+        "m": "rate",
+        "last": true
+      },
+      "trace": [
+        "检索业务制度 K01、K04、K07",
+        "只读 SQL 核对 4 行日明细",
+        "核对工具参数，用本地数据重新计算排序和建议"
+      ]
+    }
+  ]
+}

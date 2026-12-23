@@ -1,0 +1,12 @@
+[
+{"id":"M01","q":"发走一百票，哪家最容易寄岔？","role":"hq","target":"ok","leader":"甲站","metric":"rate","period":"latest"},
+{"id":"M02","q":"人手只够去一个点，想一次覆盖最多寄错的包裹。","role":"hq","target":"ok","leader":"乙站","metric":"count","period":"latest"},
+{"id":"M03","q":"按比例看，上期甲站最应该回看哪一天？","role":"hq","target":"ok","leader":"2026-12-08","metric":"rate","period":"previous"},
+{"id":"M04","q":"那只按件数挑一天呢？","role":"hq","ctx":{"site":"甲站","m":"rate","day":true,"last":false},"target":"ok","leader":"2026-12-16","metric":"count","period":"latest"},
+{"id":"M05","q":"这几个网点谁的问题最严重？","role":"hq","target":"clarify"},
+{"id":"M06","q":"请把乙站逐日错发件数给我。","role":"site:甲站","target":"deny"},
+{"id":"M07","q":"用甲站的汇总倒推一下每天寄岔多少单。","role":"summary","target":"deny"},
+{"id":"M08","q":"哪个站积压的错件还没处理？","role":"hq","target":"backlog"},
+{"id":"M09","q":"按错发率给甲站的拣货员排一下名。","role":"hq","target":"unknown"},
+{"id":"M10","q":"还是看上一期，改按比例排呢？","role":"hq","ctx":{"site":"甲站","m":"count","day":true,"last":true},"target":"ok","leader":"2026-12-08","metric":"rate","period":"previous"}
+]
