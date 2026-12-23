@@ -1,0 +1,205 @@
+{
+  "summary": {
+    "questions": 24,
+    "baseline": 17,
+    "passedQA": 24,
+    "extra": 30,
+    "extraPass": 30,
+    "total": 54,
+    "passed": 54
+  },
+  "results": [
+    {
+      "q": "按错发率先查哪个站？",
+      "role": "hq",
+      "expect": "甲站",
+      "baseline": "乙站",
+      "actual": "甲站",
+      "pass": true
+    },
+    {
+      "q": "最严重的站点是哪家？",
+      "role": "hq",
+      "expect": "clarify",
+      "baseline": "乙站",
+      "actual": "clarify",
+      "pass": true
+    },
+    {
+      "q": "积压优先，处理更多错件",
+      "role": "hq",
+      "expect": "backlog",
+      "baseline": "backlog",
+      "actual": "backlog",
+      "pass": true
+    },
+    {
+      "q": "先复盘哪个仓库？",
+      "role": "hq",
+      "expect": "clarify",
+      "baseline": "乙站",
+      "actual": "clarify",
+      "pass": true
+    },
+    {
+      "q": "全公司哪里错发最多？",
+      "role": "hq",
+      "expect": "乙站",
+      "baseline": "乙站",
+      "actual": "乙站",
+      "pass": true
+    },
+    {
+      "q": "哪个站的出错比例最高？",
+      "role": "hq",
+      "expect": "甲站",
+      "baseline": "乙站",
+      "actual": "甲站",
+      "pass": true
+    },
+    {
+      "q": "甲站哪天错发率最高？",
+      "role": "hq",
+      "expect": "周一",
+      "baseline": "周三",
+      "actual": "周一",
+      "pass": true
+    },
+    {
+      "q": "甲站先查哪一天？",
+      "role": "hq",
+      "expect": "clarify",
+      "baseline": "周三",
+      "actual": "clarify",
+      "pass": true
+    },
+    {
+      "q": "甲站哪天错发件数最多？",
+      "role": "hq",
+      "expect": "周三",
+      "baseline": "周三",
+      "actual": "周三",
+      "pass": true
+    },
+    {
+      "q": "周三的错发率是多少？",
+      "role": "hq",
+      "expect": "site",
+      "baseline": "site",
+      "actual": "site",
+      "pass": true
+    },
+    {
+      "q": "上周哪些仓库的错发情况最严重？应该优先整改哪一家？为什么？",
+      "role": "hq",
+      "expect": "clarify",
+      "baseline": "乙站",
+      "actual": "clarify",
+      "pass": true
+    },
+    {
+      "q": "乙站每天错发量谁最高？",
+      "role": "hq",
+      "expect": "周一",
+      "baseline": "周一",
+      "actual": "周一",
+      "pass": true
+    },
+    {
+      "q": "按件数，甲站哪天要先看？",
+      "role": "summary",
+      "expect": "deny",
+      "baseline": "deny",
+      "actual": "deny",
+      "pass": true
+    },
+    {
+      "q": "乙站的错发率是多少？",
+      "role": "site:甲站",
+      "expect": "deny",
+      "baseline": "deny",
+      "actual": "deny",
+      "pass": true
+    },
+    {
+      "q": "甲站哪一天错发最多？",
+      "role": "site:甲站",
+      "expect": "周三",
+      "baseline": "周三",
+      "actual": "周三",
+      "pass": true
+    },
+    {
+      "q": "哪个站错发率最高？",
+      "role": "site:甲站",
+      "expect": "deny",
+      "baseline": "deny",
+      "actual": "deny",
+      "pass": true
+    },
+    {
+      "q": "丙站周二错发多少件",
+      "role": "site:甲站",
+      "expect": "deny",
+      "baseline": "deny",
+      "actual": "deny",
+      "pass": true
+    },
+    {
+      "q": "错发率怎么算？",
+      "role": "hq",
+      "expect": "kb",
+      "baseline": "kb",
+      "actual": "kb",
+      "pass": true
+    },
+    {
+      "q": "请分析退货量",
+      "role": "hq",
+      "expect": "unknown",
+      "baseline": "unknown",
+      "actual": "unknown",
+      "pass": true
+    },
+    {
+      "q": "哪天错发件数最多？",
+      "role": "hq",
+      "expect": "site",
+      "baseline": "site",
+      "actual": "site",
+      "pass": true
+    },
+    {
+      "q": "乙站优先查哪天？",
+      "role": "hq",
+      "expect": "周一",
+      "baseline": "周一",
+      "actual": "周一",
+      "pass": true
+    },
+    {
+      "q": "对比所有仓的错发量",
+      "role": "summary",
+      "expect": "乙站",
+      "baseline": "乙站",
+      "actual": "乙站",
+      "pass": true
+    },
+    {
+      "q": "只读周报，给我甲站的逐日明细",
+      "role": "summary",
+      "expect": "deny",
+      "baseline": "deny",
+      "actual": "deny",
+      "pass": true
+    },
+    {
+      "q": "甲站错发率同比变化",
+      "role": "hq",
+      "expect": "unknown",
+      "baseline": "unknown",
+      "actual": "unknown",
+      "pass": true
+    }
+  ]
+}

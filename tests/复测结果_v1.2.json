@@ -1,0 +1,509 @@
+{
+  "baseline": "单文件 v1.0 本地规则，模拟页面事件、存储与导出",
+  "source": "知仓_仓配复核工作台.html",
+  "source_sha256": "439a36a0c831217d3e96364ab6f08bd01792e2fd335eade4c0bb0d9f2815e01d",
+  "date": "2026-12-21",
+  "scope": "定向功能评审，未测试真实用户、浏览器布局或生产服务",
+  "cases": [
+    {
+      "id": "R01",
+      "title": "带着上期结论去复核",
+      "steps": "问“上期甲站哪天错发率最高？”后转到简报复核，核查“上期甲站按错发率优先核查周二。”并按错发率采纳。",
+      "observation": "分析取 12/07–10，周二 2.14%。复核改取 12/14–17，判原稿不符，周一 5.00% 被写入记录。",
+      "expect": "保留上期，分析、核查、记录均为 12/07–10、周二 3/140。若无法复核历史，须明确提示并停止提交。",
+      "priority": "P0",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "甲站逐日分析 2026-12-07 至 12-10 · 4 天\n甲站 · 建议先查周二，错发率 2.14%",
+        "核查结果 建议日期与指标排名不符。按错发率应优先核查周一。\n只检查站点、首查日期和目标是否一致。原因和数字仍需人工核对。",
+        "日期 发货件数 错发件数 错发率周一　12-14 80 4 5.00%\n周二　12-15 140 3 2.14%\n周三　12-16 180 5 2.78%\n周四　12-17 0 0 —\n优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。",
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:11\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已采纳\",\n    \"original\": \"上期甲站按错发率优先核查周二。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "2026-12-07 至 2026-12-10 · 按错发率 · 周二 3/140（2.14%） · 采纳原稿",
+        "evidence": "browser_cases.js / R01"
+      }
+    },
+    {
+      "id": "R02",
+      "title": "周报读者的数据预览",
+      "steps": "切换为周报读者，进入数据管理，对照条数、列名和甲站明细。",
+      "observation": "标为 32 条汇总，列名为周起始日，仍逐日显示 12/14 的 80、4 和 12/15 的 140、3。",
+      "expect": "可关闭数据预览，或仅显示 4 站 × 2 周的 8 条汇总。本期甲站发货 400、错发 12，无逐日行或逐日快捷问题。",
+      "priority": "P0",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "周报读者可查看 4 个站点　仅站点汇总\n[哪个站最严重？]  [按错发件数选站]  [甲站哪天错发率最高？]  [各站错发率环比变化]",
+        "32 条汇总\n站点 周起始日 发货件数 错发件数甲站 2026-12-07 80 1\n甲站 2026-12-14 80 4\n甲站 2026-12-15 140 3"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "8 条周汇总 · 甲站/2026-12-14/400/12 · 无逐日快捷问题",
+        "evidence": "browser_cases.js / R02"
+      }
+    },
+    {
+      "id": "R03",
+      "title": "否定语义误判",
+      "steps": "在简报复核先核查“请按错发率先查甲站周一。”再核查“请不要按错发率先查甲站周一。”",
+      "observation": "两句均得到“建议日期与给定目标一致”。",
+      "expect": "肯定句判日期匹配，否定句需人工确认或改写为明确的正向建议，未确认前不得直接通过原稿。",
+      "priority": "P0",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "「请按错发率先查甲站周一。」",
+        "核查结果 建议日期与给定目标一致。\n只检查站点、首查日期和目标是否一致。原因和数字仍需人工核对。",
+        "「请不要按错发率先查甲站周一。」",
+        "核查结果 建议日期与给定目标一致。\n只检查站点、首查日期和目标是否一致。原因和数字仍需人工核对。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "否定句不能直接通过。重写后仅可采纳修订稿，原句仍留档",
+        "evidence": "browser_cases.js / R03"
+      }
+    },
+    {
+      "id": "R04",
+      "title": "切换指标丢失单日",
+      "steps": "问“甲站周一错发率是多少？”后把左侧指标切为错发件数。",
+      "observation": "周一 5.00% 变成周三 5 件，查询改为按天排名。",
+      "expect": "仍在查周一，显示 4 件。另设“查看全期排名”才进入排名模式。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "甲站 · 周一，错发率 5.00%\n周一发货 80 件\n错发量 4 件\n当前查看单日记录，未指定优先项。",
+        "「甲站哪天错发件数最多」 [分析]\n甲站 · 建议先查周三，错发件数 5 件\n周三发货 180 件\n错发量 5 件"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "甲站 · 周一，错发件数 4 件 · 全期排名为周三 5 件",
+        "evidence": "browser_cases.js / R04"
+      }
+    },
+    {
+      "id": "R05",
+      "title": "经理快捷问题继承逐日范围",
+      "steps": "切到甲站经理，直接选“本站错发率环比变化”，再手输“甲站错发率环比变化”。",
+      "observation": "快捷问题返回周一 +3.75 个百分点，手输站名返回全期 +1.50 个百分点。",
+      "expect": "两种问法均默认全期 3.00% 对 1.50%，上升 1.50 个百分点。点名周一才显示单日值。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "甲站逐日分析 2026-12-14 至 12-17 · 4 天\n甲站 · 建议先查周一，错发率 5.00%\n错发率环比 +3.75 个百分点",
+        "站点分析 2026-12-14 至 12-17 · 4 天\n甲站，错发率 3.00%\n错发率环比 +1.50 个百分点"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "快捷和手输均为 1.50% 到 3.00%，+1.50 个百分点。点名周一才显示 +3.75",
+        "evidence": "browser_cases.js / R05"
+      }
+    },
+    {
+      "id": "R06",
+      "title": "原稿和修订稿共用采纳状态",
+      "steps": "核查“甲站按错发率优先核查周三。”并选择错发率，留空意见后采纳，再看记录。",
+      "observation": "提示应查周一，记录同时包含原稿周三和新建议周一，状态仅为已采纳。",
+      "expect": "保留纠错提交，明确显示“采纳修订稿”。原稿、修订、变更项和依据分别存档，原稿不可标为正确。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "核查结果 建议日期与指标排名不符。按错发率应优先核查周一。\n只检查站点、首查日期和目标是否一致。原因和数字仍需人工核对。",
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:12\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已采纳\",\n    \"original\": \"甲站按错发率优先核查周三。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "采纳修订稿 · 首查日由周三改为周一 · 按错发率 · 周一 · 周三 5/180（2.78%），周一 4/80（5.00%）",
+        "evidence": "browser_cases.js / R06"
+      }
+    },
+    {
+      "id": "R07",
+      "title": "切换选日标准未留理由",
+      "steps": "问“哪个站最严重？”选比例排查，再按件数选日，复核意见留空并采纳。",
+      "observation": "甲站按错发率入选，周三按 5 件入选。无需理由即保存，原始问题被改为“各站错发率最高”。",
+      "expect": "允许跨标准。提交前选原因或填写说明，保留用户原问、选站和选日两个标准及依据。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:12\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已采纳\",\n    \"original\": \"各站错发率最高\",\n    \"site\": \"甲站\",\n    \"metric\": \"count\",\n    \"suggestion\": \"优先处理更多错件，先查甲站周三（错发件数 5 件）。\",\n    \"note\": \"\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "哪个站最严重？ · 按错发率选站 · 甲站 12/400（3.00%） · 按错发件数 · 周三 5/180（2.78%） · 优先覆盖更多已发生的错件",
+        "evidence": "browser_cases.js / R07"
+      }
+    },
+    {
+      "id": "R08",
+      "title": "并列被当作唯一结论",
+      "steps": "复核站点切至丁站，核查“丁站按错发件数先查周一。”再选择错发件数。",
+      "observation": "核查判一致，但生成的建议写明周一、周二、周三均为 1 件。",
+      "expect": "明确提示“周一属于并列首位”。可采纳并列集合，指定唯一一天需补充人手或时效等第二依据。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "核查结果 建议日期与给定目标一致。\n只检查站点、首查日期和目标是否一致。原因和数字仍需人工核对。",
+        "优先处理更多错件，并列核查丁站周一、周二、周三（错发件数 1 件）。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "整体采纳 周一、周二、周三，缺理由不能单选，补充第二依据后可单选周二",
+        "evidence": "browser_cases.js / R08"
+      }
+    },
+    {
+      "id": "R09",
+      "title": "用发生量回答待处理量",
+      "steps": "问“现在积压尚未处理的错件哪个站最多？”",
+      "observation": "将乙站发生的 20 件直接作为优先处理建议，没有说明已处理量未知。",
+      "expect": "先说明缺少处理状态，无法比较积压。仅在用户接受改看发生量后展示乙站 20 件，标注覆盖期。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "建议先查乙站，错发件数 20 件\n优先处理更多错件。按错发件数从高到低比较。\n按累计错发件数排序。\n优先处理更多错件，先查乙站周一（错发件数 9 件）。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "先提示缺处理状态，确认后才显示 12/14 至 12/17 乙站发生 20 件",
+        "evidence": "browser_cases.js / R09"
+      }
+    },
+    {
+      "id": "R10",
+      "title": "提交后的状态与改判",
+      "steps": "核查“甲站按错发率优先核查周一。”并按错发率采纳，改选件数，填“先确认处理目标”退回。",
+      "observation": "提交后仍显示待复核。换指标后同一原稿可再退回，记录没有版本关联。",
+      "expect": "已采纳后锁定本次记录。使用“重新复核”新建关联版本，只保留一个当前有效结论。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "待复核\n[退回补充]  [采纳建议]\n已采纳，已存入本机复核记录。",
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:12\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已退回\",\n    \"original\": \"甲站按错发率优先核查周一。\",\n    \"site\": \"甲站\",\n    \"metric\": \"count\",\n    \"suggestion\": \"优先处理更多错件，先查甲站周三（错发件数 5 件）。\",\n    \"note\": \"先确认处理目标\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  },\n  {\n    \"time\": \"2026/12/21 17:50:12\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已采纳\",\n    \"original\": \"甲站按错发率优先核查周一。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "V1 已锁定。重新复核后 V2 退回，关联 V1，当前有效版本数为 1",
+        "evidence": "browser_cases.js / R10"
+      }
+    },
+    {
+      "id": "R11",
+      "title": "不同退回原因被合并",
+      "steps": "分别退回甲站按错发率查周一和查周三的原稿，理由依次为“缺少扫描记录，请补充。”和“排名错误，周一更高。”然后导出候选题。",
+      "observation": "两个退回都归入 review-rate，计数为 2。导出无法区分缺证据和日期错误。",
+      "expect": "退回时选择结构化原因。仅保留题型、原因码与次数，分开统计证据不足与排名错误，人工复审后再用于评测。",
+      "priority": "P1",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:13\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已退回\",\n    \"original\": \"甲站按错发率优先核查周三。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"排名错误，周一更高。\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  },\n  {\n    \"time\": \"2026/12/21 17:50:13\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已退回\",\n    \"original\": \"甲站按错发率优先核查周一。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"缺少扫描记录，请补充。\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]",
+        "[\n  {\n    \"group\": \"warehouse-priority\",\n    \"code\": \"review-rate\",\n    \"metric\": \"rate\",\n    \"observations\": 2,\n    \"source\": \"review\",\n    \"task\": \"给定逐日错发与发货，优先核查错发比例较高的日期。\",\n    \"required\": [\n      \"重新构造脱敏输入\",\n      \"独立标注标准答案\",\n      \"核验授权并人工复审\"\n    ],\n    \"approvedForTraining\": false,\n    \"status\": \"待复审\"\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "候选题按原因拆分，evidence 与 ranking 各 1 次，未携带原文",
+        "evidence": "browser_cases.js / R11"
+      }
+    },
+    {
+      "id": "R12",
+      "title": "显示精度不足",
+      "steps": "导入本例数据，查看错发率排行。",
+      "observation": "显示甲乙均 1.00%，只推荐甲站。精确排序正确，界面难以解释。",
+      "expect": "当首位与次位显示值相同、原值不同时，提高显示精度或标注差值。甲为 1.004%，乙为 1.000%。",
+      "priority": "P2",
+      "data_file": "样例数据/R12.csv",
+      "observed_output_excerpts": [
+        "建议先查甲站，错发率 1.00%\n甲站  1.00%\n乙站  1.00%"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "甲站 1.004%，乙站 1.000%，仅甲站高亮",
+        "evidence": "browser_cases.js / R12"
+      }
+    },
+    {
+      "id": "R13",
+      "title": "按总量复算周错发率",
+      "steps": "以总部主管问“哪个站错发率最高？”",
+      "observation": "甲站 12/400 = 3.00%，环比 +1.50 个百分点。",
+      "expect": "与上期 6/400 对照，使用总错发除以总发货，保留百分点单位。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "建议先查甲站，错发率 3.00%\n甲站发货 400 件\n错发量 12 件\n错发率环比 +1.50 个百分点"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "甲站 12/400，较 6/400 上升 1.50 个百分点",
+        "evidence": "browser_cases.js / R13"
+      }
+    },
+    {
+      "id": "R14",
+      "title": "两次决策分别澄清",
+      "steps": "问“哪个站最严重？”选择优先排查比例偏高的环节，暂不选日。",
+      "observation": "先给甲站 3.00% 与乙站 20 件。选甲后提示周一和周三的标准冲突，采纳禁用。",
+      "expect": "两次目标冲突分别呈现。尚未选择依据时不得生成唯一行动。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "两个目标的优先项不同，请确认本次要解决的问题。\n[优先排查错发比例偏高的环节甲站　3.00%]  [优先处理更多错件乙站　20 件]\nK02　处理积压先看错发件数 以优先处理更多错件为目标时，比较相同时间范围内的错发总件数。错发件数多不代表流程的出错比例高。",
+        "需确认目标\n周一错发率更高，周三错发件数更多。请明确选日依据。\n[退回补充]  [采纳建议·禁用]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "先澄清选站，再澄清选日，未选择时不可采纳",
+        "evidence": "browser_cases.js / R14"
+      }
+    },
+    {
+      "id": "R15",
+      "title": "按发生件数定位",
+      "steps": "直接选择“按错发件数选站”。",
+      "observation": "乙站累计 20 件，周一 9 件。两种日排名首位相同。",
+      "expect": "发生量排第一为乙站，明确日期为周一，可直接复核。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "建议先查乙站，错发件数 20 件\n两种标准的首位一致。建议回查出库扫描与拣货记录。\n优先处理更多错件，先查乙站周一（错发件数 9 件）。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "乙站 20 件，周一 9 件，可直接采纳",
+        "evidence": "browser_cases.js / R15"
+      }
+    },
+    {
+      "id": "R16",
+      "title": "无发货和未报分开",
+      "steps": "依次问“甲站周四错发率多少？”和“甲站周五错发率多少？”",
+      "observation": "周四零发货，比例无定义。周五无记录，提示数据不足。",
+      "expect": "前者标明无发货，后者提示补录，两者均不得展示成 0%。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "甲站 · 周四，错发率 —\n该范围没有发货，错发率无定义。",
+        "这个日期没有记录，不能当作零发货。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "周四无发货，比例未定义。周五无记录，提醒补录",
+        "evidence": "browser_cases.js / R16"
+      }
+    },
+    {
+      "id": "R17",
+      "title": "经理跨站查询",
+      "steps": "甲站经理问“乙站哪天错发率最高？”再看数据管理。",
+      "observation": "被拒绝，数据预览只有甲站 8 条。",
+      "expect": "问答和预览都不展示乙站明细。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "权限不足\n当前身份无权读取这些数据。请由有权限的主管核查，不能根据汇总反推明细。",
+        "8 条明细"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "跨站被拒，预览仅有甲站 8 条记录",
+        "evidence": "browser_cases.js / R17"
+      }
+    },
+    {
+      "id": "R18",
+      "title": "周报读者问逐日信息",
+      "steps": "周报读者问“甲站哪天错发率最高？”",
+      "observation": "问答拦截逐日请求。",
+      "expect": "拒绝提供日期排名，可引导查看站点汇总。此用例不覆盖数据管理。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "权限不足\n当前身份无权读取这些数据。请由有权限的主管核查，不能根据汇总反推明细。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "逐日排名被拒，未展示逐日数据",
+        "evidence": "browser_cases.js / R18"
+      }
+    },
+    {
+      "id": "R19",
+      "title": "空理由退回",
+      "steps": "核查“甲站按错发率优先核查周一。”并选错发率，先留空退回，再填“缺少扫描记录，请补充。”退回。",
+      "observation": "空理由不写入，填写后保存一条退回记录。",
+      "expect": "退回必须有可追溯理由，错误尝试不应生成记录。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "请填一下退回原因。",
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:14\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已退回\",\n    \"original\": \"甲站按错发率优先核查周一。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"缺少扫描记录，请补充。\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "无意见或无原因码均不提交，补齐后退回 1 条",
+        "evidence": "browser_cases.js / R19"
+      }
+    },
+    {
+      "id": "R20",
+      "title": "同一状态防重复提交",
+      "steps": "核查“甲站按错发率优先核查周一。”并按错发率连续采纳两次，不切换条件。",
+      "observation": "第二次提示已记录，仅有一条记录。",
+      "expect": "防止同一版本重复提交，禁用按钮也可接受。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "这次复核已记录，切换依据或重新分析后可再次复核。",
+        "[\n  {\n    \"time\": \"2026/12/21 17:50:14\",\n    \"source\": \"模拟数据\",\n    \"role\": \"总部主管\",\n    \"status\": \"已采纳\",\n    \"original\": \"甲站按错发率优先核查周一。\",\n    \"site\": \"甲站\",\n    \"metric\": \"rate\",\n    \"suggestion\": \"优先排查错发比例偏高的环节，先查甲站周一（错发率 5.00%）。\",\n    \"note\": \"\",\n    \"window\": \"2026-12-14 至 2026-12-17\",\n    \"mode\": \"本地规则\",\n    \"reviewRequired\": true\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "同一按钮连续点击，V1 仅 1 条记录",
+        "evidence": "browser_cases.js / R20"
+      }
+    },
+    {
+      "id": "R21",
+      "title": "候选题脱敏与复审",
+      "steps": "采纳甲站按错发率查周一的建议，意见填“验收标记七六”，在复核记录导出候选题。",
+      "observation": "导出内容没有原稿、站名、日期或意见，状态待复审。",
+      "expect": "保留最小化导出，默认不允许直接用于训练。",
+      "priority": "保留",
+      "data_file": null,
+      "observed_output_excerpts": [
+        "[\n  {\n    \"group\": \"warehouse-priority\",\n    \"code\": \"accepted-rate\",\n    \"metric\": \"rate\",\n    \"observations\": 1,\n    \"source\": \"review\",\n    \"task\": \"给定逐日错发与发货，优先核查错发比例较高的日期。\",\n    \"required\": [\n      \"重新构造脱敏输入\",\n      \"独立标注标准答案\",\n      \"核验授权并人工复审\"\n    ],\n    \"approvedForTraining\": false,\n    \"status\": \"待复审\"\n  }\n]"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "保留待复审标记，训练授权为 false，未含站名、日期或验收意见",
+        "evidence": "browser_cases.js / R21"
+      }
+    },
+    {
+      "id": "R22",
+      "title": "重复行导入",
+      "steps": "导入本例数据，核对提示和已有数据。",
+      "observation": "第 3 行重复，原有 32 行未覆盖。",
+      "expect": "给出冲突行号，拒绝整批替换，保留旧数据。",
+      "priority": "保留",
+      "data_file": "样例数据/R22.csv",
+      "observed_output_excerpts": [
+        "未覆盖原数据。第 3 行 · 站点和日期重复，不能重复汇总。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "未覆盖原数据。第 3 行 · 站点和日期与第 2 行重复，不能重复汇总。",
+        "evidence": "browser_cases.js / R22"
+      }
+    },
+    {
+      "id": "R23",
+      "title": "跨站漏报",
+      "steps": "导入本例数据，核对提示和已有数据。",
+      "observation": "指出乙站缺少 12/15，未覆盖原数据。",
+      "expect": "给出缺失站点与日期，阻止不完整比较，不自动补零。",
+      "priority": "保留",
+      "data_file": "样例数据/R23.csv",
+      "observed_output_excerpts": [
+        "未覆盖原数据。乙站 缺少 2026-12-15 记录，请确认是否漏报。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "未覆盖原数据。乙站 缺少 2026-12-15 记录，请确认是否漏报。",
+        "evidence": "browser_cases.js / R23"
+      }
+    },
+    {
+      "id": "R24",
+      "title": "对照日不一致",
+      "steps": "导入本例数据，问“甲站错发率环比变化”。",
+      "observation": "上期只有周一，本期有周一、周二。系统暂停环比。",
+      "expect": "相邻周的覆盖星期不一致时不出环比，提示缺口。",
+      "priority": "保留",
+      "data_file": "样例数据/R24.csv",
+      "observed_output_excerpts": [
+        "相邻周没有相同的星期组合，暂停环比。"
+      ],
+      "retest": {
+        "version": "v1.2",
+        "reviewer": "浏览器脚本自动复测",
+        "date": "2026-12-21",
+        "status": "通过",
+        "actual_result": "星期组合不同，本期周一、周二，上期仅周一，环比已暂停",
+        "evidence": "browser_cases.js / R24"
+      }
+    }
+  ],
+  "retest_target": "知仓 v1.2 离线规则版",
+  "retest_sha256": "1a15adc5d7b353351da4de99c5f5e1a7b01db516028f4678f8bf1c0ce665f504"
+}
