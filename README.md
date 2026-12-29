@@ -6,7 +6,7 @@
 
 知仓将选站与选日拆成两次决策。指标排序发生冲突时，并列展示证据，由主管确认目标，记录口径切换原因，方便接班人复核。
 
-**[在线体验（无需下载）](https://ruohan07.github.io/zhicang-agent/ZhiCang.html)** · **30 秒演示（待上传）** · [产品需求与验收标准](docs/requirements.md)
+**[在线体验（无需下载）](https://ruohan07.github.io/zhicang-agent/ZhiCang.html)**  · [产品需求与验收标准](docs/requirements.md)
 
 <!-- 发布前在 GitHub Settings → Pages 中选择 Deploy from a branch，设置 main / (root)，确认在线体验链接可访问。当前 Pages 地址返回 404。 -->
 <!-- 录屏上传至 docs/demo.gif 后，将上方演示占位替换为 [30 秒演示](docs/demo.gif)。 -->
